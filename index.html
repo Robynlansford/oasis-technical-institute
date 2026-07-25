@@ -143,6 +143,10 @@ h3 { font-family: var(--font-display); font-weight: 600; font-style: normal; }
 .stop:nth-child(2) { border-color: var(--color-water-deep); }
 .stop:nth-child(3) { border-color: var(--color-ice); }
 
+/* ---- Oasis institute banner, above the two-track section ---- */
+.banner { margin: 0 0 var(--space-2xl); border: 1px solid var(--color-line); border-radius: var(--radius-lg); overflow: clip; }
+.banner img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+
 /* ---- two-track certification grid ---- */
 .tracks { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--space-xl); }
 @media (max-width: 860px) { .tracks { grid-template-columns: minmax(0,1fr); } }
@@ -419,6 +423,9 @@ main { margin-top: -100vh; position: relative; z-index: 5; }
 
 <section class="block" id="tracks">
   <div class="wrap">
+    <figure class="banner">
+      <img src="images/oasis-institute-banner.jpg" alt="Oasis Technical Institute — a helicopter over mountains and a well-drilling rig truck, either side of the wordmark" loading="lazy">
+    </figure>
     <p class="eyebrow" style="color:var(--color-ink-faint)">Two tracks</p>
     <h2>Pick a side. Or refuse to.</h2>
     <p class="lede">Every certification below is on the table. Most students cross the quad
