@@ -23,7 +23,9 @@
  */
 
 /* ---- H4: the number IS the hero ---- */
-.statfold { padding: var(--space-4xl) 0 var(--space-2xl); }
+/* Matches the .phead fix in site.css — space-4xl stacked on the sticky nav left ~250px
+   of dead air before the $0.00 stat. */
+.statfold { padding: var(--space-3xl) 0 var(--space-2xl); }
 @media (max-width: 760px) { .statfold { padding-top: var(--space-3xl); } }
 .statfold__q {
   font-family: var(--font-mono); font-size: var(--text-xs);
@@ -123,7 +125,7 @@
 .vs__col--us li::before { content: "✓"; position: absolute; left: 0; color: var(--color-gold); }
 </style>
 </head>
-<body>
+<body class="wing-ice">
 
 <a class="skip" href="#main">Skip to content</a>
 

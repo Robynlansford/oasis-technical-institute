@@ -296,8 +296,11 @@ h3 { font-weight: 600; margin: 0 0 var(--space-xs); }
 
 /* ------------------------------------------------------------ page intro */
 
-.phead { padding: var(--space-4xl) 0 var(--space-2xl); }
-@media (max-width: 760px) { .phead { padding-top: var(--space-3xl); } }
+/* Top padding is deliberately smaller than the old space-4xl (10rem) — stacked on the
+   sticky nav's own ~88px, that left ~250px of dead air before any content on every
+   page without a full-bleed hero (i.e. every page except program.html). One value
+   now covers both breakpoints, so the old ≤760px override is gone. */
+.phead { padding: var(--space-3xl) 0 var(--space-2xl); }
 
 .crumb {
   font-family: var(--font-mono); font-size: var(--text-xs);

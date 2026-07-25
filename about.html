@@ -23,7 +23,9 @@
  */
 
 /* ---- H5 letter hero ---- */
-.letter { padding: var(--space-4xl) 0 var(--space-2xl); }
+/* Matches the .phead fix in site.css — space-4xl stacked on the sticky nav left ~250px
+   of dead air before the salutation/H1. */
+.letter { padding: var(--space-3xl) 0 var(--space-2xl); }
 @media (max-width: 760px) { .letter { padding-top: var(--space-3xl); } }
 .letter__inner { max-width: 46rem; }
 .letter__salute {
@@ -149,7 +151,7 @@
 }
 </style>
 </head>
-<body>
+<body class="wing-gold">
 
 <a class="skip" href="#main">Skip to content</a>
 
