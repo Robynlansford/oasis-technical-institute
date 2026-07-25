@@ -89,7 +89,7 @@
   display: grid; gap: var(--space-xs);
   border-left: 2px solid var(--color-line);
 }
-.phase__out li { font-size: var(--text-sm); color: var(--color-ink-soft); }
+.phase__out li { font-size: var(--text-sm); color: var(--color-ink-soft); max-width: 66ch; }
 .phase__out li strong { color: var(--color-ink); font-weight: 500; }
 
 @media (max-width: 760px) {
@@ -118,10 +118,14 @@
   color: var(--color-ink-faint);
   font-variant-numeric: tabular-nums;
 }
-.obj b { display: block; font-family: var(--font-display); font-weight: 600; margin-bottom: var(--space-2xs); }
-.obj span { color: var(--color-ink-soft); font-size: var(--text-sm); }
+/* The counter is the ::before (auto-placed in column 1); the label and description are
+   two more grid children, so both must be pinned to column 2 or the description wraps
+   into the 3.5rem counter track and renders one word per line. */
+.obj b { display: block; grid-column: 2; font-family: var(--font-display); font-weight: 600; margin-bottom: var(--space-2xs); }
+.obj span { grid-column: 2; color: var(--color-ink-soft); font-size: var(--text-sm); max-width: 66ch; }
 @media (max-width: 620px) {
   .obj li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
+  .obj b, .obj span { grid-column: 1; }   /* single column on mobile — nothing to pin */
 }
 
 /* ---- paired fact columns ---- */
