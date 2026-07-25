@@ -211,7 +211,18 @@ h3 { font-weight: 600; margin: 0 0 var(--space-xs); }
 }
 .snav__links a:hover { color: var(--color-ink); background: oklch(100% 0 0 / 0.05); }
 .snav__links a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.snav__links a[aria-current="page"] { color: var(--color-accent); }
+/* Color alone isn't a reliable "current page" signal — --color-ice (the ownership-page
+   accent) is only ~2x the inactive link's chroma and nearly the same hue, so it barely
+   read as a highlight (confirmed against real oklch values: ice vs inactive-gray computes
+   almost identically, unlike gold/water which are strongly saturated by comparison). A
+   background chip + weight bump make the current page legible regardless of which accent
+   is active, and don't rely on hue perception at all — better for color-vision-deficient
+   users too. */
+.snav__links a[aria-current="page"] {
+  color: var(--color-accent);
+  font-weight: 600;
+  background: color-mix(in oklch, var(--color-accent) 16%, transparent);
+}
 
 .snav__end { display: flex; align-items: center; gap: var(--space-sm); justify-content: flex-end; }
 .snav__cta { font-size: var(--text-sm); padding: var(--space-xs) var(--space-lg); }
