@@ -86,6 +86,19 @@ img { max-width: 100%; display: block; }
   --sw-font-display: "Bricolage Grotesque", sans-serif;
   --sw-font-body: "Instrument Sans", system-ui, sans-serif;
 }
+/* Persistent "Apply" pill in the film's topbar — makes the flight read as the entrance to
+   a real site, not a standalone reel. The engine's default .sw-topcta is white-on-ink,
+   which is invisible on this dark theme (ink is cream), so restyle it: gold pill, navy
+   text, matching the site's .btn voice. Unlayered here, so it wins over the engine's
+   @layer sw default. */
+#world .sw-topcta {
+  background: var(--sw-accent); color: var(--sw-bg);
+  font-family: var(--font-body); font-weight: 600;
+  box-shadow: 0 4px 16px oklch(74% 0.09 80 / 0.28);
+  transition: transform var(--dur-fast) var(--ease-out), filter var(--dur-fast) var(--ease-out);
+}
+#world .sw-topcta:hover { transform: translateY(-2px); filter: brightness(1.08); }
+#world .sw-topcta:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 
 /* ---------- ground content ---------- */
 .wrap { max-width: 74rem; margin: 0 auto; padding: 0 var(--space-xl); }
@@ -623,6 +636,8 @@ mountScrollWorld(document.getElementById('world'), {
   hint: 'scroll to fly',
   nav: true,
   atmosphere: true,
+  // Persistent entry into the site from anywhere in the flight (see .sw-topcta restyle above).
+  cta: { label: 'Apply', href: '#apply' },
   diveScroll: 1.4,
   crossfade: 0.08,
   // Pull every scene fully into memory before scroll is allowed — the loader overlay

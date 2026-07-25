@@ -328,6 +328,12 @@ h3 { font-weight: 600; margin: 0 0 var(--space-xs); }
 .spec tbody th { font-family: var(--font-body); font-weight: 500; color: var(--color-ink); }
 .spec td { color: var(--color-ink-soft); font-variant-numeric: tabular-nums; }
 .spec tbody tr:last-child th, .spec tbody tr:last-child td { border-bottom: none; }
+/* Row-hover aids scanning across the wide certification / projection tables. Uses a box-shadow
+   inset rather than background so the hairline row borders stay crisp; row text brightens. */
+.spec tbody tr { transition: background-color var(--dur-fast) var(--ease-out); }
+.spec tbody tr:hover { background: var(--color-paper-2); }
+.spec tbody tr:hover th { color: var(--color-ink); }
+.spec tbody tr:hover td { color: var(--color-ink); }
 .spec__scroll { overflow-x: auto; }
 
 /* closing CTA strip — one button, per Hallmark voice rule */
