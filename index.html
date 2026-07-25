@@ -203,7 +203,11 @@ h3 { font-family: var(--font-display); font-weight: 600; font-style: normal; }
 
 /* ---- founded-by strip ---- */
 .founders { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xl); margin-top: var(--space-xl); }
-.founders img { height: 130px; width: auto; border-radius: var(--radius-sm); }
+/* 190px on tablet+; the well-pump logo (1.83:1, the wider of the two) still fits its own
+   flex-wrap row down to ~440px viewport width at that height. Below 620px it drops back to
+   the original 130px floor — already proven safe at the narrowest phone widths. */
+.founders img { height: 190px; width: auto; border-radius: var(--radius-sm); }
+@media (max-width: 620px) { .founders img { height: 130px; } }
 .founders img.on-light { background: #fff; padding: 8px 14px; }
 /* A self-contained dark banner logo: no white card — a hairline + lift so it reads as a
    contained mark on the dark strip instead of blending into the section background. */
