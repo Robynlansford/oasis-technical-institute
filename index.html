@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oasis Technical Institute — Two Trades. One Institute. Ownership at the End.</title>
+<meta name="description" content="A 5-year technical institute with two sides: aviation (fixed-wing, rotor, A&P) and skilled trades (metal fab, construction, well drilling, water systems, plumbing, electrical, auto & diesel). Employee-owned. Annuity from day one. Launch your own Oasis division.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="assets/oti-mark.svg">
+<meta property="og:title" content="Oasis Technical Institute — Two Trades. One Institute.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/still_1.webp">
+<link rel="stylesheet" href="tokens.css">
+
+<!-- Intro loader: lock scroll the instant the page parses, before any paint, so nobody
+     scrolls into a scene that hasn't loaded. The controller (before the engine) releases
+     it on onReady; the 85s failsafe guarantees scroll is never trapped even if JS stalls. -->
+<script>
+  document.documentElement.classList.add('oti-loading');
+  setTimeout(function () { document.documentElement.classList.remove('oti-loading'); }, 85000);
+</script>
+<noscript><style>#oti-loader{display:none!important;}.oti-loading,.oti-loading body{overflow:auto!important;}</style></noscript>
+<style id="oti-loader-css">
+  .oti-loading, .oti-loading body { overflow: hidden !important; }
+  #oti-loader{
+    position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center;
+    padding: 6vw; background: var(--color-paper, oklch(21% 0.03 250));
+    color: var(--color-ink, #f4f2ee); opacity: 1; transition: opacity .6s ease;
+  }
+  #oti-loader.is-done{ opacity: 0; pointer-events: none; }
+  .otil__inner{ width: min(560px, 92vw); text-align: center; }
+  .otil__brand{ display:flex; align-items:center; justify-content:center; gap:12px; margin-bottom:22px; }
+  .otil__brand img{ width:44px; height:44px; }
+  .otil__word{ font-family: var(--font-display,"Bricolage Grotesque",sans-serif); font-weight:700;
+    font-size: clamp(1.1rem,3.6vw,1.5rem); letter-spacing:-.01em; }
+  .otil__word .g{ color: var(--color-gold, oklch(74% 0.09 80)); }
+  .otil__tag{ font-family: var(--font-mono,ui-monospace,monospace); font-size:.74rem; letter-spacing:.14em;
+    text-transform:uppercase; color: var(--color-ink-faint, oklch(67% 0.025 245)); margin:0 0 42px; }
+  .otil__lines{ position:relative; height:3.6em; margin-bottom:34px; }
+  .otil__lines span{ position:absolute; inset:0; display:grid; place-items:center; opacity:0;
+    transition: opacity .8s ease; font-family: var(--font-display,"Bricolage Grotesque",sans-serif);
+    font-weight:600; font-size: clamp(1.15rem,3.2vw,1.6rem); line-height:1.3; color: var(--color-ink,#f4f2ee); }
+  .otil__lines span.is-on{ opacity:1; }
+  .otil__bar{ height:4px; border-radius:999px; overflow:hidden;
+    background: color-mix(in srgb, var(--color-ink,#fff) 14%, transparent); }
+  .otil__bar i{ display:block; height:100%; width:0%; border-radius:999px;
+    background: linear-gradient(90deg, var(--color-gold,oklch(74% .09 80)), var(--color-water,oklch(70% .13 230)));
+    transition: width .35s ease; }
+  .otil__pct{ font-family: var(--font-mono,ui-monospace,monospace); font-size:.78rem; letter-spacing:.08em;
+    color: var(--color-ink-soft,oklch(80% .02 245)); margin:14px 0 0; }
+  .otil__enter{ margin-top:26px; font:inherit; font-size:.85rem; font-weight:600; cursor:pointer;
+    color: var(--color-paper,#12202e); background: var(--color-gold,oklch(74% .09 80)); border:0;
+    border-radius:999px; padding:12px 26px; min-height:44px; transition: transform .2s ease; }
+  .otil__enter:hover{ transform: translateY(-2px); }
+  .otil__enter:focus-visible{ outline:2px solid var(--color-focus,oklch(80% .1 80)); outline-offset:3px; }
+  @media (prefers-reduced-motion: reduce){
+    #oti-loader, .otil__lines span, .otil__bar i{ transition: none; }
+  }
+</style>
+<style>
+/* Hallmark · macrostructure: scroll-film spine + long-document sections · tone: cinematic-aspirational-trade
+ * theme: custom dual-accent (see tokens.css stamp) · nav: engine topbar + ground chip · footer: statement
+ */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+
+/* scroll-world theme bridge */
+.sw-root, #world {
+  --sw-bg: oklch(21% 0.03 250);
+  --sw-ink: oklch(96.5% 0.008 90);
+  --sw-ink-soft: oklch(80% 0.02 245);
+  --sw-accent: oklch(74% 0.09 80);
+  --sw-font-display: "Bricolage Grotesque", sans-serif;
+  --sw-font-body: "Instrument Sans", system-ui, sans-serif;
+}
+
+/* ---------- ground content ---------- */
+.wrap { max-width: 74rem; margin: 0 auto; padding: 0 var(--space-xl); }
+@media (max-width: 620px) { .wrap { padding: 0 var(--space-md); } }
+
+section.block { padding: var(--space-3xl) 0; border-top: var(--rule-hairline); }
+section.block.wing-gold  { --color-accent: var(--color-gold);  --color-accent-deep: var(--color-gold-deep); }
+section.block.wing-water { --color-accent: var(--color-water); --color-accent-deep: var(--color-water-deep); }
+
+.eyebrow {
+  font-family: var(--font-mono); font-size: var(--text-xs);
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--color-accent); margin: 0 0 var(--space-md);
+}
+h2 {
+  font-family: var(--font-display); font-weight: 700; font-style: normal;
+  font-size: var(--text-4xl); line-height: 1.04; letter-spacing: -0.015em;
+  margin: 0 0 var(--space-lg);
+  max-width: 22ch; overflow-wrap: anywhere; min-width: 0;
+}
+h3 { font-family: var(--font-display); font-weight: 600; font-style: normal; }
+.lede { color: var(--color-ink-soft); max-width: 58ch; margin: 0 0 var(--space-xl); font-size: var(--text-lg); }
+
+/* ---- five-year timeline rail (signature element) ---- */
+.rail { position: relative; margin: var(--space-2xl) 0 0; }
+.rail__bar {
+  height: 6px; border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--color-gold) 0%, var(--color-gold) 34%,
+              var(--color-water) 66%, var(--color-ice) 100%);
+  opacity: 0.9;
+}
+.rail__stops { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--space-lg); margin-top: var(--space-lg); }
+@media (max-width: 760px) { .rail__stops { grid-template-columns: minmax(0,1fr); } }
+.stop { border-left: 2px solid var(--color-line); padding-left: var(--space-lg); }
+.stop .yrs {
+  font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--color-ink-faint); display: block; margin-bottom: var(--space-xs);
+}
+.stop h3 { font-size: var(--text-xl); margin: 0 0 var(--space-xs); }
+.stop p { color: var(--color-ink-soft); font-size: var(--text-sm); margin: 0; }
+.stop:nth-child(1) { border-color: var(--color-gold-deep); }
+.stop:nth-child(2) { border-color: var(--color-water-deep); }
+.stop:nth-child(3) { border-color: var(--color-ice); }
+
+/* ---- two-track certification grid ---- */
+.tracks { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--space-xl); }
+@media (max-width: 860px) { .tracks { grid-template-columns: minmax(0,1fr); } }
+.track {
+  border: 1px solid var(--color-line); border-radius: var(--radius-lg);
+  padding: var(--space-xl); background: var(--color-paper-2);
+  position: relative; overflow: clip;
+}
+.track::before {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 4px;
+  background: var(--tk, var(--color-gold));
+}
+.track--air  { --tk: var(--color-gold); }
+.track--trade{ --tk: var(--color-water); }
+.track .k {
+  font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--tk); display: block; margin-bottom: var(--space-sm);
+}
+.track h3 { font-size: var(--text-2xl); margin: 0 0 var(--space-md); letter-spacing: -0.01em; }
+.track ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-sm); }
+.track li {
+  padding-left: var(--space-lg); position: relative;
+  color: var(--color-ink-soft); font-size: var(--text-sm);
+}
+.track li::before {
+  content: ""; position: absolute; left: 0; top: 0.55em; width: 8px; height: 8px;
+  border-radius: 2px; background: var(--tk); opacity: 0.85;
+}
+
+/* ---- ownership panel ---- */
+.own { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--space-md); }
+@media (max-width: 860px) { .own { grid-template-columns: minmax(0,1fr); } }
+.own__card {
+  border-top: 2px solid var(--color-accent);
+  padding: var(--space-lg) 0 0;
+}
+.own__card h3 { font-size: var(--text-xl); margin: 0 0 var(--space-xs); }
+.own__card p { color: var(--color-ink-soft); font-size: var(--text-sm); margin: 0; }
+
+/* ---- division launch steps ---- */
+.steps { counter-reset: step; display: grid; gap: var(--space-md); max-width: 46rem; }
+.step2 {
+  counter-increment: step;
+  display: grid; grid-template-columns: auto minmax(0,1fr); gap: var(--space-lg);
+  align-items: baseline;
+  border: 1px solid var(--color-line); border-radius: var(--radius-md);
+  padding: var(--space-lg) var(--space-xl);
+  background: var(--color-paper-2);
+  transition: border-color var(--dur-med) var(--ease-out), transform var(--dur-med) var(--ease-out);
+}
+.step2:hover { border-color: var(--color-accent-deep); transform: translateX(4px); }
+.step2::before {
+  content: counter(step, decimal-leading-zero);
+  font-family: var(--font-mono); font-size: var(--text-lg); color: var(--color-accent);
+}
+.step2 h3 { font-size: var(--text-lg); margin: 0 0 var(--space-2xs); }
+.step2 p { color: var(--color-ink-soft); font-size: var(--text-sm); margin: 0; }
+
+/* ---- founded-by strip ---- */
+.founders { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xl); margin-top: var(--space-xl); }
+.founders img { height: 130px; width: auto; border-radius: var(--radius-sm); }
+.founders img.on-light { background: #fff; padding: 8px 14px; }
+/* A self-contained dark banner logo: no white card — a hairline + lift so it reads as a
+   contained mark on the dark strip instead of blending into the section background. */
+.founders img.on-dark { border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 6px 20px rgba(0,0,0,0.35); }
+.founders .fx {
+  font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--color-ink-faint);
+}
+
+/* ---- gallery teaser ---- */
+.strip { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--space-md); margin-bottom: var(--space-xl); }
+@media (max-width: 760px) { .strip { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+.strip a { border-radius: var(--radius-md); overflow: clip; border: 1px solid var(--color-line); display: block; aspect-ratio: 4/3; }
+.strip a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.strip img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-slow) var(--ease-out); }
+.strip a:hover img { transform: scale(1.04); }
+
+.textlink {
+  font-family: var(--font-mono); font-size: var(--text-sm); letter-spacing: 0.04em;
+  color: var(--color-accent); text-decoration: none;
+  border-bottom: 1px solid var(--color-accent-deep); padding-bottom: 2px;
+  transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+  white-space: nowrap;
+}
+.textlink:hover { color: var(--color-ink); border-color: var(--color-ink); }
+.textlink:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+
+/* ---- apply ---- */
+#apply .card {
+  border: 1px solid var(--color-line); border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--color-paper-2), oklch(24% 0.045 250));
+  padding: var(--space-2xl); display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--space-2xl);
+}
+@media (max-width: 760px) { #apply .card { grid-template-columns: minmax(0,1fr); padding: var(--space-xl); } }
+.form { display: grid; gap: var(--space-md); }
+.form label {
+  font-family: var(--font-mono); font-size: var(--text-xs);
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-faint);
+  display: grid; gap: var(--space-2xs);
+}
+.form input, .form select, .form textarea {
+  font-family: var(--font-body); font-size: var(--text-md);
+  background: var(--color-paper); color: var(--color-ink);
+  border: 1px solid var(--color-line); border-radius: var(--radius-sm);
+  padding: var(--space-sm) var(--space-md); width: 100%;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+.form input:hover, .form select:hover, .form textarea:hover { border-color: var(--color-ink-faint); }
+.form input:focus-visible, .form select:focus-visible, .form textarea:focus-visible {
+  outline: 2px solid var(--color-focus); outline-offset: 1px; border-color: var(--color-accent);
+}
+.btn {
+  font-family: var(--font-display); font-weight: 600; font-size: var(--text-md);
+  background: linear-gradient(100deg, var(--color-gold), var(--color-gold-deep));
+  color: oklch(18% 0.03 250);
+  border: none; border-radius: var(--radius-pill);
+  padding: var(--space-sm) var(--space-xl); cursor: pointer;
+  transition: filter var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  justify-self: start;
+  min-height: 44px;   /* WCAG AA hit target — was 43px at 375/414px */
+}
+.btn:hover { filter: brightness(1.12); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.form .note { font-size: var(--text-xs); color: var(--color-ink-faint); font-family: var(--font-mono); }
+
+/* footer */
+footer.site { border-top: var(--rule-hairline); padding: var(--space-3xl) 0 var(--space-2xl); }
+.site .statement {
+  font-family: var(--font-display); font-weight: 700; font-style: normal;
+  font-size: var(--text-2xl); line-height: 1.12; letter-spacing: -0.01em;
+  margin: 0 0 var(--space-xl); max-width: 28ch;
+}
+.site .statement .g { color: var(--color-gold); }
+.site .statement .w { color: var(--color-water); }
+.site .row {
+  display: flex; flex-wrap: wrap; gap: var(--space-md) var(--space-xl);
+  font-family: var(--font-mono); font-size: var(--text-xs);
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-faint);
+}
+.site .row a { color: var(--color-ink-soft); text-decoration: none; white-space: nowrap; }
+.site .row a:hover { color: var(--color-ink); }
+.site .row a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+/* ---- film → ground handoff (proven pattern) ----
+   <main> sits one viewport-height early (thanks to the negative margin below), so it's
+   already scrolled into correct position underneath the still-pinned film the moment the
+   flight ends. The film's fixed layers then translate straight up in lock-step with
+   scroll (see the handoff script near the end of <body>) — no CSS transition here, the
+   transform must track scroll 1:1 or it stops feeling like real scrolling. */
+main { margin-top: -100vh; position: relative; z-index: 5; }
+#world.is-landed { pointer-events: none; }
+#world.is-landed * { pointer-events: none !important; }
+
+.gnav {
+  position: fixed; inset: var(--space-md) 0 auto 0; z-index: 45;
+  display: flex; justify-content: center; padding: 0 var(--space-md);
+  opacity: 0; pointer-events: none; transform: translateY(-8px);
+  transition: opacity var(--dur-med) var(--ease-out), transform var(--dur-med) var(--ease-out);
+}
+.gnav.is-on { opacity: 1; pointer-events: auto; transform: none; }
+.gnav__chip {
+  display: flex; align-items: center; gap: var(--space-lg);
+  background: var(--color-scrim);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  padding: var(--space-xs) var(--space-lg);
+}
+.gnav__brand {
+  font-family: var(--font-display); font-weight: 700; font-size: var(--text-lg);
+  text-decoration: none; letter-spacing: -0.01em; white-space: nowrap; color: var(--color-ink);
+  display: flex; align-items: center; gap: var(--space-xs);
+}
+.gnav__brand .g { color: var(--color-gold); }
+.gnav__links { display: flex; gap: var(--space-md); }
+.gnav__links a {
+  font-family: var(--font-mono); font-size: var(--text-xs);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--color-ink-soft); text-decoration: none;
+  padding: var(--space-2xs) var(--space-xs); border-radius: var(--radius-sm);
+  white-space: nowrap;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.gnav__links a:hover { color: var(--color-ink); }
+.gnav__links a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+/* The film chip is a landmark, not a sitemap — on narrow screens it keeps only
+   Gallery + Apply. The full navigation lives on every inner page (see css/site.css). */
+@media (max-width: 900px) {
+  .gnav__links a:nth-child(-n+5) { display: none; }
+  .gnav__chip { gap: var(--space-md); padding: var(--space-xs) var(--space-md); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .step2, .strip img, .btn, .gnav { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Intro loader — holds the visitor with a short introduction while all seven scenes
+     download into memory. Dismissed by the controller below once the film is ready. -->
+<div id="oti-loader" role="status" aria-live="polite" aria-label="Loading the Oasis Technical Institute flight">
+  <div class="otil__inner">
+    <div class="otil__brand">
+      <img src="assets/oti-mark.svg" alt="" width="44" height="44">
+      <span class="otil__word"><span class="g">Oasis</span> Technical Institute</span>
+    </div>
+    <p class="otil__tag">Two trades · one institute · ownership at the end</p>
+    <div class="otil__lines" aria-hidden="true">
+      <span class="is-on">An airfield on one side. A trades yard on the other.</span>
+      <span>Fly fixed-wing and rotor to commercial — then earn the A&amp;P.</span>
+      <span>Eight trades. Fourteen credentials. One yard.</span>
+      <span>Employee-owned. An annuity opened the day you start.</span>
+      <span>Graduate as an owner — or open a division of your own.</span>
+    </div>
+    <div class="otil__bar" aria-hidden="true"><i></i></div>
+    <p class="otil__pct">Preparing the flight… <span>0%</span></p>
+    <button type="button" class="otil__enter" hidden>Enter now</button>
+  </div>
+</div>
+
+<!-- The flight — two wings, one continuous camera -->
+<div id="world"></div>
+
+<nav class="gnav" id="gnav" aria-label="Site">
+  <div class="gnav__chip">
+    <a class="gnav__brand" href="#world"><img src="assets/oti-mark.svg" alt="" style="width:26px;height:26px"> <span class="g">Oasis</span>&nbsp;Technical Institute</a>
+    <div class="gnav__links">
+      <a href="program.html">Program</a>
+      <a href="aviation.html">Aviation</a>
+      <a href="trades.html">Trades</a>
+      <a href="ownership.html">Ownership</a>
+      <a href="divisions.html">Divisions</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="#apply">Apply</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<section class="block wing-gold" id="program" style="padding-top: var(--space-4xl)">
+  <div class="wrap">
+    <p class="eyebrow">The program</p>
+    <h2>Five years. A lifetime of leverage.</h2>
+    <p class="lede">One institute, two sides — aviation and skilled trades — sharing a single
+       campus and a single idea: by the time you finish, you should own part of what you built.</p>
+    <div class="rail" aria-label="Five-year program timeline">
+      <div class="rail__bar" role="presentation"></div>
+      <div class="rail__stops">
+        <div class="stop"><span class="yrs">Years 1–2</span><h3>Shared core</h3>
+          <p>Safety, technical fundamentals, hands-on workshops on both sides of campus,
+             business basics, and financial literacy — everyone flies and everyone builds.</p></div>
+        <div class="stop"><span class="yrs">Years 3–4</span><h3>Full certification</h3>
+          <p>Specialize across one or both sides at your own pace. By the end of Year 4 you
+             hold every certification you set out for — aviation, trades, or both.</p></div>
+        <div class="stop"><span class="yrs">Year 5</span><h3>Capstone &amp; ownership</h3>
+          <p>Work inside an Oasis division or build the business plan for your own. Enroll in
+             the employee-ownership plan; your retirement annuity is already growing.</p></div>
+      </div>
+    </div>
+    <p style="margin-top: var(--space-2xl)">
+      <a class="textlink" href="program.html">The full five-year program, week by week</a>
+    </p>
+  </div>
+</section>
+
+<section class="block" id="tracks">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--color-ink-faint)">Two tracks</p>
+    <h2>Pick a side. Or refuse to.</h2>
+    <p class="lede">Every certification below is on the table. Most students cross the quad
+       both ways.</p>
+    <div class="tracks">
+      <div class="track track--air">
+        <span class="k"><a href="aviation.html" style="color:inherit">Aviation wing →</a></span>
+        <h3>Flight &amp; airframe</h3>
+        <ul>
+          <li>Fixed-wing pilot license &amp; certification</li>
+          <li>Rotor-wing (helicopter) license &amp; certification</li>
+          <li>Airframe &amp; Powerplant (A&amp;P) certification</li>
+          <li>Aircraft maintenance technician training</li>
+        </ul>
+      </div>
+      <div class="track track--trade">
+        <span class="k"><a href="trades.html" style="color:inherit">Trades wing →</a></span>
+        <h3>Build &amp; service</h3>
+        <ul>
+          <li>Metal fabrication</li>
+          <li>General construction</li>
+          <li>Well drilling operations</li>
+          <li>Well pump maintenance &amp; replacement</li>
+          <li>Water filtration systems</li>
+          <li>Plumbing apprenticeship</li>
+          <li>Electrical apprenticeship</li>
+          <li>Auto &amp; diesel mechanics</li>
+        </ul>
+      </div>
+    </div>
+    <div class="founders">
+      <span class="fx">Founded on two working companies:</span>
+      <img src="images/alpine-aviation-logo.jpg" alt="Alpine Aviation — flight school and commercial operations">
+      <img class="on-dark" src="images/oasis-well-pump-logo-2026.png" alt="Oasis Well Pump — well, pump and water systems service">
+    </div>
+  </div>
+</section>
+
+<section class="block wing-gold" id="ownership">
+  <div class="wrap">
+    <p class="eyebrow">Employee ownership</p>
+    <h2>You don't just graduate. You vest.</h2>
+    <p class="lede">Oasis is structured as an employee-owned company. Students aren't
+       customers here — they're future shareholders.</p>
+    <div class="own">
+      <div class="own__card"><h3>ESOP enrollment</h3>
+        <p>Complete Year 4 and you're enrolled in the employee stock ownership plan —
+           an owner of the company that trained you.</p></div>
+      <div class="own__card" style="--color-accent:var(--color-water)"><h3>Annuity from the start</h3>
+        <p>A retirement annuity is opened for you when you begin, and company revenue feeds
+           it while you train. Your retirement is older than your career.</p></div>
+      <div class="own__card" style="--color-accent:var(--color-ice)"><h3>No-debt model</h3>
+        <p>Tuition is covered by the company's investment in its own future workforce —
+           you leave with certifications, not loans.</p></div>
+    </div>
+    <p style="margin-top: var(--space-2xl)">
+      <a class="textlink" href="ownership.html">How the ESOP, annuity and no-debt model work</a>
+    </p>
+  </div>
+</section>
+
+<section class="block wing-water" id="launch">
+  <div class="wrap">
+    <p class="eyebrow">The division launch</p>
+    <h2>Take Oasis with you.</h2>
+    <p class="lede">Graduates who want to run their own operation can launch an Oasis
+       division anywhere — with the institute's certification, brand, and financial backing
+       behind them.</p>
+    <div class="steps">
+      <div class="step2"><div><h3>Prove it</h3>
+        <p>Pass the Oasis knowledge certification — the standard that keeps every division
+           worth the name.</p></div></div>
+      <div class="step2"><div><h3>Plan it</h3>
+        <p>Submit your division business plan for review and approval by Oasis leadership.</p></div></div>
+      <div class="step2"><div><h3>Fund it</h3>
+        <p>Receive seed capital and financial backing, structured to fit the division —
+           with Oasis brand licensing, insurance, supply chain, and mentorship included.</p></div></div>
+      <div class="step2"><div><h3>Run it</h3>
+        <p>Operate under the Oasis umbrella with the option to spin off later — while your
+           ESOP shares and annuity keep working either way.</p></div></div>
+    </div>
+    <p style="margin-top: var(--space-2xl)">
+      <a class="textlink" href="divisions.html">Capital ranges, approval gates and the full launch package</a>
+    </p>
+  </div>
+</section>
+
+<section class="block" id="gallery-teaser">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--color-ink-faint)">From both wings</p>
+    <h2>Real aircraft. Real rigs. Real people.</h2>
+    <div class="strip">
+      <a href="gallery.html"><img loading="lazy" src="images/IMG_1371-scaled.jpg" alt="Helicopter on the flight line"></a>
+      <a href="gallery.html"><img loading="lazy" src="images/hero-image.png" alt="Well drilling rig truck on site"></a>
+      <a href="gallery.html"><img loading="lazy" src="images/Alpine-Aviation-Graduates.jpg" alt="Aviation graduates"></a>
+      <a href="gallery.html"><img loading="lazy" src="images/water-filtration.jpg" alt="Water filtration system install"></a>
+    </div>
+    <a class="textlink" href="gallery.html">See the full gallery</a>
+  </div>
+</section>
+
+<section class="block wing-gold" id="apply">
+  <div class="wrap">
+    <p class="eyebrow">Apply</p>
+    <h2>Open to everyone. Seriously.</h2>
+    <p class="lede">No age limits, no background requirements, no experience needed.
+       If you're willing to learn with your hands, there's a place on this campus for you.
+       <a class="textlink" href="admissions.html" style="margin-left:var(--space-xs)">Full admissions detail</a></p>
+    <div class="card">
+      <form class="form" onsubmit="event.preventDefault(); this.querySelector('.note').textContent='Thanks — we\'ll be in touch. (Demo form: connect to your email/CRM before launch.)';">
+        <label>Name<input type="text" name="name" required autocomplete="name"></label>
+        <label>Email<input type="email" name="email" required autocomplete="email"></label>
+        <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+        <label>I'm drawn to
+          <select name="interest">
+            <option>Both sides</option>
+            <option>Aviation — flight</option>
+            <option>Aviation — A&amp;P / maintenance</option>
+            <option>Trades — water &amp; well systems</option>
+            <option>Trades — construction &amp; fabrication</option>
+            <option>Trades — auto &amp; diesel</option>
+          </select>
+        </label>
+        <button class="btn" type="submit">Request information</button>
+        <span class="note">A person reads this — not a funnel.</span>
+      </form>
+      <div>
+        <p class="eyebrow" style="margin-top:0">What happens next</p>
+        <p class="lede" style="margin-bottom:var(--space-md); font-size:var(--text-md)">
+          We'll set up a campus conversation — walk both wings, meet instructors, and map
+          which certifications fit the life you're trying to build.</p>
+        <a class="textlink" href="about.html">Meet the two founding companies</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="statement">Learn it with your <span class="g">hands</span>.
+       Own it with your <span class="w">name</span>.</p>
+    <div class="row">
+      <span>© Oasis Technical Institute</span>
+      <a href="program.html">Program</a>
+      <a href="aviation.html">Aviation wing</a>
+      <a href="trades.html">Trades wing</a>
+      <a href="ownership.html">Ownership</a>
+      <a href="divisions.html">Divisions</a>
+      <a href="admissions.html">Admissions</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html">About</a>
+    </div>
+    <p class="row" style="margin-top: var(--space-lg); text-transform: none; letter-spacing: 0.02em">
+      <span>Employee-owned · ESOP · Pre-launch — certifications subject to FAA, state and accrediting-body approval.</span>
+    </p>
+  </div>
+</footer>
+
+<!-- Loader controller — defined BEFORE the engine so window.otiLoader exists when
+     mountScrollWorld's preload callbacks fire. Owns the progress bar, the rotating intro
+     lines, the "Enter now" escape hatch, and the fade-out + scroll-unlock on ready. -->
+<script>
+(function () {
+  var loader = document.getElementById('oti-loader');
+  if (!loader) return;
+  var barFill  = loader.querySelector('.otil__bar i');
+  var pctText  = loader.querySelector('.otil__pct span');
+  var enterBtn = loader.querySelector('.otil__enter');
+  var lines    = loader.querySelectorAll('.otil__lines span');
+  var reduce   = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var dismissed = false;
+
+  function dismiss() {
+    if (dismissed) return; dismissed = true;
+    clearInterval(lineTimer); clearTimeout(hardStop);
+    loader.classList.add('is-done');
+    document.documentElement.classList.remove('oti-loading');   // release the scroll lock
+    var remove = function () { if (loader.parentNode) loader.parentNode.removeChild(loader); };
+    if (reduce) remove(); else setTimeout(remove, 650);
+  }
+
+  // Rotate the intro lines so there's something to read during the wait.
+  var li = 0, lineTimer = 0;
+  if (!reduce && lines.length > 1) {
+    lineTimer = setInterval(function () {
+      lines[li].classList.remove('is-on');
+      li = (li + 1) % lines.length;
+      lines[li].classList.add('is-on');
+    }, 4200);
+  }
+
+  // Escape hatch for impatient visitors — unloaded scenes still show their crisp stills.
+  setTimeout(function () { if (!dismissed && enterBtn) enterBtn.hidden = false; }, 3500);
+  if (enterBtn) enterBtn.addEventListener('click', dismiss);
+
+  // Last-resort safety in case the engine never reports ready.
+  var hardStop = setTimeout(dismiss, 80000);
+
+  window.otiLoader = {
+    progress: function (done, total) {
+      var f = total ? Math.round(done / total * 100) : 100;
+      if (barFill) barFill.style.width = f + '%';
+      if (pctText) pctText.textContent = f + '%';
+    },
+    ready: function () {
+      if (barFill) barFill.style.width = '100%';
+      if (pctText) pctText.textContent = '100%';
+      setTimeout(dismiss, reduce ? 0 : 280);   // let 100% register, then reveal the film
+    }
+  };
+})();
+</script>
+
+<script src="js/scrub-engine.js?v=3-release"></script>
+<script>
+mountScrollWorld(document.getElementById('world'), {
+  brand: { name: 'Oasis Technical Institute', href: '#world' },
+  hint: 'scroll to fly',
+  nav: true,
+  atmosphere: true,
+  diveScroll: 1.4,
+  crossfade: 0.08,
+  // Pull every scene fully into memory before scroll is allowed — the loader overlay
+  // (see #oti-loader) holds the visitor until onReady fires, so no fast scroll can ever
+  // catch a half-loaded scene mid-scrub.
+  preload: true,
+  onPreloadProgress: (done, total) => window.otiLoader && window.otiLoader.progress(done, total),
+  onReady: () => window.otiLoader && window.otiLoader.ready(),
+  sections: [
+    { id: 'gate', label: 'The Campus', still: 'assets/still_1.webp', clip: 'assets/vid/leg_1.mp4?v=hd', clipMobile: 'assets/vid/leg_1.m.mp4',
+      scroll: 1.8, linger: 0.4, accent: 'oklch(74% 0.09 80)',
+      eyebrow: 'Two trades. One institute.', title: 'Five years. Every certification. Ownership at the end.',
+      body: 'A technical institute with an airfield on one side, a trades yard on the other, and your future in the middle.',
+      tags: ['Aviation', 'Skilled trades', 'Employee-owned'] },
+    { id: 'flightline', label: 'Flight', still: 'assets/still_2.webp', clip: 'assets/vid/leg_2.mp4?v=hd', clipMobile: 'assets/vid/leg_2.m.mp4',
+      scroll: 1.5, linger: 0.35, accent: 'oklch(74% 0.09 80)',
+      eyebrow: 'Aviation wing', title: 'Fixed-wing and rotor, to license.',
+      body: 'Train from first hover to commercial certification on a working flight line.',
+      tags: ['Fixed-wing', 'Helicopter'] },
+    { id: 'hangar', label: 'A&P', still: 'assets/still_3.webp', clip: 'assets/vid/leg_3.mp4?v=hd', clipMobile: 'assets/vid/leg_3.m.mp4',
+      scroll: 1.5, linger: 0.35, accent: 'oklch(74% 0.09 80)',
+      eyebrow: 'Aviation wing', title: 'Airframe & Powerplant, certified.',
+      body: 'The mechanics who keep aircraft flying are trained here — wrench in hand.',
+      tags: ['A&P', 'Maintenance'] },
+    { id: 'fab', label: 'Fab & Drilling', still: 'assets/still_4.webp', clip: 'assets/vid/leg_4.mp4?v=hd', clipMobile: 'assets/vid/leg_4.m.mp4',
+      scroll: 1.5, linger: 0.35, accent: 'oklch(70% 0.13 230)',
+      eyebrow: 'Trades wing', title: 'Steel, fire, and water.',
+      body: 'Metal fabrication, general construction, well drilling, and pump service — the trades that keep the West running.',
+      tags: ['Metal fab', 'Well drilling', 'Construction'] },
+    { id: 'shops', label: 'Shop Row', still: 'assets/still_5.webp', clip: 'assets/vid/leg_5.mp4?v=hd', clipMobile: 'assets/vid/leg_5.m.mp4',
+      scroll: 1.5, linger: 0.35, accent: 'oklch(70% 0.13 230)',
+      eyebrow: 'Trades wing', title: 'Every bay, a license.',
+      body: 'Plumbing and electrical apprenticeships, water filtration, auto and diesel mechanics — stack as many as you can carry.',
+      tags: ['Plumbing', 'Electrical', 'Auto & diesel'] },
+    { id: 'quad', label: 'Ownership', still: 'assets/still_6.webp', clip: 'assets/vid/leg_6.mp4?v=hd', clipMobile: 'assets/vid/leg_6.m.mp4',
+      scroll: 1.6, linger: 0.4, accent: 'oklch(85% 0.045 250)',
+      eyebrow: 'The Oasis model', title: 'Graduate as an owner.',
+      body: 'Employee-owned. An annuity opened the day you start. Certifications without debt.',
+      tags: ['ESOP', 'Annuity', 'No debt'] },
+    { id: 'launch', label: 'Your Division', still: 'assets/still_7.webp', clip: 'assets/vid/leg_7.mp4?v=hd', clipMobile: 'assets/vid/leg_7.m.mp4',
+      scroll: 1.9, linger: 0.5, accent: 'oklch(74% 0.09 80)',
+      eyebrow: 'After graduation', title: 'Hang your own sign.',
+      body: 'Take the certification, the brand, and the backing — and open an Oasis division anywhere.',
+      cta: { primary: { label: 'Apply to Oasis Tech', href: '#apply' },
+             secondary: { label: 'See the campus gallery', href: 'gallery.html' } } }
+  ],
+  connectors: []  // architecture A — the legs ARE the journey
+});
+
+// ---- OTI mark in the film topbar ----
+(function () {
+  const mark = document.querySelector('.sw-brand__mark');
+  if (mark) {
+    mark.style.background = 'none';
+    mark.style.boxShadow = 'none';
+    mark.style.width = '30px'; mark.style.height = '30px';
+    mark.innerHTML = '<img src="assets/oti-mark.svg" alt="" style="width:100%;height:100%;display:block">';
+  }
+})();
+
+// ---- film → ground handoff ----
+// Once the flight ends, the pinned film doesn't fade — it slides straight up in
+// lock-step with scroll, over exactly the one-viewport-height window the -100vh
+// margin on <main> already reserves for it. The result: the last frame visually
+// scrolls off the top like any other page content, and <main> — already sitting
+// in the right place underneath — is revealed continuously instead of popping in.
+(function () {
+  const world = document.getElementById('world');
+  const gnav = document.getElementById('gnav');
+  // Only the top-level pinned layers — their children (scenes, copy, nav items,
+  // route dots, particles, the scrollbar fill) all carry their own independent
+  // transforms already set by the engine each scroll tick; nesting composes fine.
+  const layers = [...world.querySelectorAll('.sw-sky, .sw-scrollbar, .sw-topbar, .sw-stage, .sw-copylayer, .sw-route, .sw-hint')];
+  function filmEnd() { return world.offsetHeight - window.innerHeight; }
+  let landed = false, ticking = false;
+  function apply() {
+    const y = window.scrollY || window.pageYOffset;
+    const release = window.innerHeight;
+    const overscroll = Math.min(Math.max(y - filmEnd(), 0), release);
+    const t = overscroll ? 'translateY(-' + overscroll + 'px)' : '';
+    layers.forEach((el) => { el.style.transform = t; });
+    gnav.classList.toggle('is-on', overscroll > 8);
+    const fullyReleased = overscroll >= release - 0.5;
+    if (fullyReleased !== landed) {
+      landed = fullyReleased;
+      world.classList.toggle('is-landed', landed);
+    }
+    ticking = false;
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(apply); } }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', apply);
+  apply();
+})();
+</script>
+</body>
+</html>

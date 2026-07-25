@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admissions &amp; Apply — Oasis Technical Institute</title>
+<meta name="description" content="Open admissions: 16 and up, no diploma required, no experience needed, rolling start dates. The four-step application, the eligibility table, and the questions people actually ask.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="assets/oti-mark.svg">
+<meta property="og:title" content="Admissions &amp; Apply — Oasis Technical Institute">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/still_1.webp">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="css/site.css">
+<style>
+/* Hallmark · macrostructure: Conversational FAQ · tone: cinematic-aspirational-trade
+ * S5 bottom-anchored section labels · C2 inline-form-as-CTA (fields=5, submit=separate line)
+ * theme: custom dual-accent (see tokens.css stamp) · nav: N1b · footer: Ft1
+ * pre-emit critique: P5 H5 E5 S4 R5 V5
+ */
+
+/* ---- the Q/A spine: bold question, plain answer ---- */
+.qa { max-width: 62rem; }
+.qa__item { border-bottom: var(--rule-hairline); }
+.qa__item:first-child { border-top: var(--rule-hairline); }
+
+.qa details { padding: 0; }
+.qa summary {
+  list-style: none;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-lg);
+  align-items: baseline;
+  padding: var(--space-lg) 0;
+  font-family: var(--font-display); font-weight: 600; font-style: normal;
+  font-size: var(--text-xl); line-height: 1.2; letter-spacing: -0.01em;
+  overflow-wrap: anywhere; min-width: 0;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary:hover { color: var(--color-accent); }
+.qa summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; border-radius: var(--radius-sm); }
+.qa__sign {
+  font-family: var(--font-mono); font-size: var(--text-lg);
+  color: var(--color-accent); line-height: 1;
+}
+.qa details[open] .qa__sign { color: var(--color-ink-faint); }
+.qa details[open] .qa__sign::before { content: "–"; }
+.qa details:not([open]) .qa__sign::before { content: "+"; }
+.qa__a { padding: 0 0 var(--space-xl); max-width: 60ch; color: var(--color-ink-soft); }
+.qa__a p { margin: 0 0 var(--space-md); }
+.qa__a p:last-child { margin: 0; }
+.qa__a strong { color: var(--color-ink); font-weight: 600; }
+.qa__a a { color: var(--color-accent); }
+
+/* ---- S5: label sits BELOW its content ---- */
+.underlabel {
+  font-family: var(--font-mono); font-size: var(--text-xs);
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--color-ink-faint);
+  margin: var(--space-xl) 0 0;
+  padding-top: var(--space-md);
+  border-top: var(--rule-hairline);
+}
+
+/* ---- four-step application ---- */
+.steps4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); }
+@media (max-width: 900px) { .steps4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .steps4 { grid-template-columns: minmax(0, 1fr); } }
+.st { border-top: 2px solid var(--color-gold); padding-top: var(--space-md); }
+.st__n {
+  font-family: var(--font-mono); font-size: var(--text-xs);
+  letter-spacing: 0.12em; color: var(--color-gold); display: block; margin-bottom: var(--space-xs);
+}
+.st h3 { font-size: var(--text-lg); }
+.st p { margin: 0; color: var(--color-ink-soft); font-size: var(--text-sm); }
+
+/* ---- application form ---- */
+.applywrap {
+  border: 1px solid var(--color-line); border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--color-paper-2), oklch(24% 0.045 250));
+  padding: var(--space-2xl);
+  display: grid; grid-template-columns: 7fr 5fr; gap: var(--space-2xl);
+}
+@media (max-width: 900px) { .applywrap { grid-template-columns: minmax(0, 1fr); padding: var(--space-xl); } }
+
+.form { display: grid; gap: var(--space-md); }
+.form__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
+@media (max-width: 620px) { .form__row { grid-template-columns: minmax(0, 1fr); } }
+.form label {
+  font-family: var(--font-mono); font-size: var(--text-xs);
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-faint);
+  display: grid; gap: var(--space-2xs);
+}
+.form input, .form select, .form textarea {
+  font-family: var(--font-body); font-size: var(--text-md);
+  background: var(--color-paper); color: var(--color-ink);
+  border: 1px solid var(--color-line); border-radius: var(--radius-sm);
+  padding: var(--space-sm) var(--space-md); width: 100%;
+  min-height: 44px;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+.form textarea { min-height: 96px; resize: vertical; }
+.form input:hover, .form select:hover, .form textarea:hover { border-color: var(--color-ink-faint); }
+.form input:focus-visible, .form select:focus-visible, .form textarea:focus-visible {
+  outline: 2px solid var(--color-focus); outline-offset: 1px; border-color: var(--color-accent);
+}
+.form input:user-invalid, .form select:user-invalid { border-color: oklch(64% 0.17 25); }
+.form__status {
+  font-family: var(--font-mono); font-size: var(--text-xs);
+  color: var(--color-ink-faint); line-height: 1.7; margin: 0;
+}
+.form__status[data-state="error"]   { color: oklch(72% 0.15 25); }
+.form__status[data-state="success"] { color: var(--color-gold); }
+
+.aside h3 { font-size: var(--text-lg); }
+.aside p { color: var(--color-ink-soft); font-size: var(--text-sm); }
+.aside ol { margin: 0 0 var(--space-lg); padding-left: var(--space-lg); color: var(--color-ink-soft); font-size: var(--text-sm); display: grid; gap: var(--space-xs); }
+
+/* ---- contact block ---- */
+.contact { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl); }
+@media (max-width: 860px) { .contact { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); } }
+.contact h3 { font-size: var(--text-lg); }
+.contact p { color: var(--color-ink-soft); font-size: var(--text-sm); margin: 0 0 var(--space-xs); }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="snav" aria-label="Primary">
+  <div class="snav__bar">
+    <a class="snav__brand" href="index.html"><img src="assets/oti-mark.svg" alt=""><span><span class="g">Oasis</span>&nbsp;Tech</span></a>
+    <ul class="snav__links" id="snav-links">
+      <li><a href="program.html">Program</a></li>
+      <li><a href="aviation.html">Aviation</a></li>
+      <li><a href="trades.html">Trades</a></li>
+      <li><a href="ownership.html">Ownership</a></li>
+      <li><a href="divisions.html">Divisions</a></li>
+      <li><a href="about.html">About</a></li>
+      <li class="snav__mobile-cta"><a href="#apply">Apply</a></li>
+    </ul>
+    <div class="snav__end">
+      <a class="btn snav__cta" href="#apply">Apply</a>
+      <button class="snav__toggle" type="button" aria-expanded="false" aria-controls="snav-links" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main" class="wing-gold">
+
+<header class="phead">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Home</a> <span>/</span> <span>Admissions</span></p>
+    <h1>Open admissions. We mean the word "open".</h1>
+    <p class="lede">Sixteen and up. Diploma preferred but not required. No experience needed,
+      no minimum grades, no essay about your leadership journey. If you are willing to learn
+      with your hands, there is a place on this campus for you.</p>
+    <a class="btn" href="#apply">Request information</a>
+  </div>
+</header>
+
+<section class="block">
+  <div class="wrap">
+    <h2>The four steps</h2>
+    <p class="lede">Rolling admissions — there is no single deadline to miss.</p>
+    <div class="steps4">
+      <div class="st">
+        <span class="st__n">Step 01</span>
+        <h3>Say you're interested</h3>
+        <p>The form below, a phone call, a walk-in at the admissions office, or a referral from
+          a veterans or community organisation. All four are equal.</p>
+      </div>
+      <div class="st">
+        <span class="st__n">Step 02</span>
+        <h3>Have a conversation</h3>
+        <p>Thirty minutes with an admissions counsellor, by phone or in person. Goals,
+          background, physical capabilities, interests. No pressure, no commitment.</p>
+      </div>
+      <div class="st">
+        <span class="st__n">Step 03</span>
+        <h3>Apply formally</h3>
+        <p>Application form on paper or online, basic personal information, consent for
+          background check and drug screening, and your preferred start date.</p>
+      </div>
+      <div class="st">
+        <span class="st__n">Step 04</span>
+        <h3>Orientation day</h3>
+        <p>One mandatory day on campus with baseline assessments — literacy, numeracy and
+          physical baseline. Accommodations available and used.</p>
+      </div>
+    </div>
+    <p class="underlabel">The application process</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Eligibility, stated plainly</h2>
+    <div class="spec__scroll">
+      <table class="spec">
+        <caption>Requirements and what they actually mean</caption>
+        <thead>
+          <tr><th scope="col">Requirement</th><th scope="col">Standard</th><th scope="col">What it means for you</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Age</th><td>16+</td>
+            <td>Under 18 requires parental consent. There is no upper limit.</td>
+          </tr>
+          <tr>
+            <th scope="row">Education</th><td>GED or diploma preferred</td>
+            <td>Not required — the Alternative Pathway covers you at no extra cost.</td>
+          </tr>
+          <tr>
+            <th scope="row">Right to work</th><td>United States</td>
+            <td>You must be legally eligible for employment, because you become an employee-owner.</td>
+          </tr>
+          <tr>
+            <th scope="row">Physical fitness</th><td>Baseline standards</td>
+            <td>Assessed at orientation, not before. Accommodations are available.</td>
+          </tr>
+          <tr>
+            <th scope="row">Drug screening</th><td>Pass</td>
+            <td>Required before training-site and flight placements, not at application.</td>
+          </tr>
+          <tr>
+            <th scope="row">Background</th><td>No disqualifying offences</td>
+            <td>Reviewed case by case. Violent and sexual offences are disqualifying; much else is not.</td>
+          </tr>
+          <tr>
+            <th scope="row">FAA medical</th><td>3rd-class, aviation track</td>
+            <td>Obtained during Year 1. Not a barrier to enrolment.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Questions people actually ask</h2>
+    <div class="qa">
+
+      <div class="qa__item">
+        <details>
+          <summary>I dropped out of high school. Am I out?<span class="qa__sign" aria-hidden="true"></span></summary>
+          <div class="qa__a">
+            <p>No. Enrol through the <strong>Alternative Pathway</strong>: you sit a baseline
+              literacy and numeracy assessment, then take integrated basic-skills courses
+              during Year 1 alongside everything else. You need to reach GED-equivalent
+              competency by the end of Year 1 to progress to Year 2.</p>
+            <p>A mentor is assigned for academic support, and there is no additional cost —
+              it is part of the program.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="qa__item">
+        <details>
+          <summary>What does it cost?<span class="qa__sign" aria-hidden="true"></span></summary>
+          <div class="qa__a">
+            <p><strong>No tuition.</strong> No loan, no income-share agreement. The company
+              carries roughly $285,000 of training cost per student across five years as an
+              investment in its own future workforce, offset in part by government education
+              and veteran benefits.</p>
+            <p>What you pay is five years of your time. See
+              <a href="ownership.html">Ownership</a> for how the money actually works.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="qa__item">
+        <details>
+          <summary>Do I have to pick aviation or trades?<span class="qa__sign" aria-hidden="true"></span></summary>
+          <div class="qa__a">
+            <p>Not at the start, and possibly not ever. Years 1 and 2 are a shared core —
+              everybody rotates through all eight trades and the full aviation ground sequence.
+              You choose depth in Year 3, once you have actually touched both.</p>
+            <p>Most students take certifications from both sides. The timetable is built to
+              allow it.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="qa__item">
+        <details>
+          <summary>Five years is a long time. Why not two?<span class="qa__sign" aria-hidden="true"></span></summary>
+          <div class="qa__a">
+            <p>Because of what is on the other end. A two-year program gets you one or two
+              credentials. Five years gets you up to twenty-five across two industries, plus
+              ESOP participation, plus an annuity that has been compounding since week one,
+              plus the option of funded business ownership.</p>
+            <p>The instructor ratios are also the reason — a welding lab at 8:1 and dual flight
+              instruction at 2:1 cannot be compressed without becoming a different, worse thing.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="qa__item">
+        <details>
+          <summary>I'm 45 and changing careers. Is this for me?<span class="qa__sign" aria-hidden="true"></span></summary>
+          <div class="qa__a">
+            <p>Yes. There is no upper age limit, and the admissions framework has explicit
+              on-ramps for people at different life stages — career changers, veterans, and
+              people coming out of other industries.</p>
+            <p>Bring it up in the step-two conversation. Prior trade or military experience
+              often maps onto parts of the core.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="qa__item">
+        <details>
+          <summary>I'm a veteran. Does anything transfer?<span class="qa__sign" aria-hidden="true"></span></summary>
+          <div class="qa__a">
+            <p>Often, yes — military technical training, aviation maintenance experience and
+              equipment qualifications frequently map onto core competencies. Veteran education
+              benefits are also part of how the program funds itself, so using them helps both
+              sides.</p>
+            <p>Referrals from veterans organisations are a first-class route into step one.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="qa__item">
+        <details>
+          <summary>What happens if I fall behind?<span class="qa__sign" aria-hidden="true"></span></summary>
+          <div class="qa__a">
+            <p>Progression is gated by pass/fail milestones with a published remediation
+              policy. Falling behind triggers academic support and a mentor — not removal.</p>
+            <p>Certifications have real external standards behind them, so nobody is passed
+              through on goodwill. But the institute's incentive is for you to finish: it has
+              already invested in you.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="qa__item">
+        <details>
+          <summary>Is the school accredited yet?<span class="qa__sign" aria-hidden="true"></span></summary>
+          <div class="qa__a">
+            <p>Honestly: not yet, and we are not going to pretend otherwise. FAA Part 141
+              (pilot school) and Part 147 (maintenance technician school) certifications are in
+              application. NCCER, AWS and ASE Education Foundation accreditations are in
+              progress, as are state apprenticeship registrations.</p>
+            <p>The compliance timeline runs across the first twelve months of launch. Ask the
+              admissions counsellor for the current status of any specific credential you care
+              about — you will get a straight answer with a date on it.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="qa__item">
+        <details>
+          <summary>Can I start my own business afterwards?<span class="qa__sign" aria-hidden="true"></span></summary>
+          <div class="qa__a">
+            <p>That is Track B of Year 5. Pass the knowledge certification, submit a business
+              plan, defend it before a review panel, and on approval you launch an Oasis
+              division with $25,000–$500,000 of seed capital, brand licensing, insurance,
+              supply chain access and a twelve-month mentorship.</p>
+            <p>Full terms are on the <a href="divisions.html">Divisions</a> page, including the
+              revenue-share numbers and what happens if the panel says no.</p>
+          </div>
+        </details>
+      </div>
+
+    </div>
+    <p class="underlabel">Frequently asked, honestly answered</p>
+  </div>
+</section>
+
+<section class="block" id="apply">
+  <div class="wrap">
+    <h2>Start the conversation</h2>
+    <p class="lede">This is step one. A person reads it — not a funnel.</p>
+    <div class="applywrap">
+      <form class="form" id="applyForm" novalidate>
+        <div class="form__row">
+          <label>Full name
+            <input type="text" name="name" required autocomplete="name">
+          </label>
+          <label>Email
+            <input type="email" name="email" required autocomplete="email">
+          </label>
+        </div>
+        <div class="form__row">
+          <label>Phone
+            <input type="tel" name="phone" autocomplete="tel">
+          </label>
+          <label>State
+            <input type="text" name="state" autocomplete="address-level1">
+          </label>
+        </div>
+        <label>I'm drawn to
+          <select name="interest">
+            <option>Both sides — aviation and trades</option>
+            <option>Aviation — flight</option>
+            <option>Aviation — A&amp;P and maintenance</option>
+            <option>Trades — water, well and pump systems</option>
+            <option>Trades — construction and fabrication</option>
+            <option>Trades — plumbing and electrical</option>
+            <option>Trades — auto and diesel</option>
+            <option>Not sure yet</option>
+          </select>
+        </label>
+        <label>Anything we should know
+          <textarea name="notes" placeholder="Career change, veteran status, no diploma, schedule constraints — whatever matters."></textarea>
+        </label>
+        <button class="btn" type="submit">Request information</button>
+        <p class="form__status" id="applyStatus" role="status" aria-live="polite">
+          No cost, no commitment. We reply within two business days.
+        </p>
+      </form>
+
+      <div class="aside">
+        <h3>What happens next</h3>
+        <ol>
+          <li>An admissions counsellor emails you within two business days.</li>
+          <li>You have a thirty-minute conversation — goals, background, questions.</li>
+          <li>If it fits, you complete the formal application and pick a start date.</li>
+          <li>You come to one orientation day and walk both wings of the campus.</li>
+        </ol>
+        <h3>Prefer to talk first?</h3>
+        <p>Phone applications are a real, equal route — not a fallback. So are walk-ins and
+          referrals from veterans and community organisations.</p>
+        <a class="textlink" href="about.html">See who is behind the institute</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Reach a person</h2>
+    <div class="contact">
+      <div>
+        <h3>Admissions</h3>
+        <p>For applications, eligibility questions and start dates.</p>
+        <p class="note">Contact details to be published at launch — use the form above and an
+          admissions counsellor will reply directly.</p>
+      </div>
+      <div>
+        <h3>Aviation wing</h3>
+        <p>Flight training, medicals, A&amp;P and Part 141/147 questions.</p>
+        <p><a class="textlink" href="aviation.html">Aviation wing detail</a></p>
+      </div>
+      <div>
+        <h3>Trades wing</h3>
+        <p>Apprenticeship registration, licensure and shop questions.</p>
+        <p><a class="textlink" href="trades.html">Trades wing detail</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="endcta">
+  <div class="wrap">
+    <div class="endcta__inner">
+      <p>No age limits. No background requirements. No experience needed.</p>
+      <a class="btn" href="#apply">Request information</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="sfoot">
+  <div class="wrap">
+    <div class="sfoot__mast">
+      <p class="sfoot__wordmark"><span class="g">Oasis</span> Technical <span class="w">Institute</span></p>
+      <p class="sfoot__tagline">Two trades. One institute. Ownership at the end.</p>
+    </div>
+    <ul class="sfoot__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="program.html">Program</a></li>
+      <li><a href="aviation.html">Aviation wing</a></li>
+      <li><a href="trades.html">Trades wing</a></li>
+      <li><a href="ownership.html">Ownership</a></li>
+      <li><a href="divisions.html">Divisions</a></li>
+      <li><a href="admissions.html">Admissions</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <p class="sfoot__legal">
+      <span>© Oasis Technical Institute</span>
+      <span>Employee-owned · ESOP</span>
+      <span>Enrolment opens on accreditation. Admissions criteria subject to state and federal requirements.</span>
+    </p>
+  </div>
+</footer>
+
+<script src="js/site-nav.js"></script>
+<script>
+/* Form states: default · error · success. Client-side only until a CRM or
+   mail endpoint is wired in — the status line says so rather than pretending. */
+(function () {
+  var form = document.getElementById('applyForm');
+  var status = document.getElementById('applyStatus');
+  if (!form || !status) return;
+
+  var idle = status.textContent;
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    var name = form.elements.name;
+    var email = form.elements.email;
+
+    if (!name.value.trim() || !email.checkValidity()) {
+      status.dataset.state = 'error';
+      status.textContent = 'Please add your name and a valid email so we can reply.';
+      (!name.value.trim() ? name : email).focus();
+      return;
+    }
+
+    var btn = form.querySelector('button[type="submit"]');
+    btn.setAttribute('aria-disabled', 'true');
+    status.dataset.state = '';
+    status.textContent = 'Sending…';
+
+    // No backend yet. Report that plainly instead of faking a success state.
+    setTimeout(function () {
+      btn.removeAttribute('aria-disabled');
+      status.dataset.state = 'success';
+      status.textContent = 'Captured locally — thank you, ' + name.value.trim().split(' ')[0] +
+        '. This form is not yet connected to an inbox; wire it to your CRM or mail endpoint before launch.';
+    }, 500);
+  });
+
+  form.addEventListener('input', function () {
+    if (status.dataset.state === 'error') {
+      status.dataset.state = '';
+      status.textContent = idle;
+    }
+  });
+})();
+</script>
+</body>
+</html>

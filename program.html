@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Five-Year Program — Oasis Technical Institute</title>
+<meta name="description" content="Five years, four phases: a shared core across aviation and trades, deep certification, then a capstone year that ends in ESOP ownership or your own Oasis division.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="assets/oti-mark.svg">
+<meta property="og:title" content="The Five-Year Program — Oasis Technical Institute">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/still_6.webp">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="css/site.css">
+<style>
+/* Hallmark · macrostructure: Narrative Workflow · tone: cinematic-aspirational-trade
+ * F4 step-sequence knobs: numbering=1.0/2.0/3.0, layout=vertical stack, connector=line
+ * theme: custom dual-accent (see tokens.css stamp) · nav: N1b · footer: Ft1
+ * pre-emit critique: P5 H5 E5 S4 R5 V4
+ */
+
+/* ---- full-bleed opening image, above the program header ---- */
+.fullhero { position: relative; width: 100%; min-height: 100vh; min-height: 100svh; overflow: clip; background: var(--color-paper); }
+.fullhero picture, .fullhero img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fullhero img { object-fit: cover; object-position: center; }
+/* soft dissolve into the page below so the fold reads intentional */
+.fullhero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 28vh; pointer-events: none;
+  background: linear-gradient(180deg, transparent, var(--color-paper)); }
+.fullhero__cue { position: absolute; left: 50%; bottom: clamp(20px, 4vh, 44px); transform: translateX(-50%);
+  z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 10px; text-decoration: none;
+  font-family: var(--font-mono); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--color-ink); text-shadow: 0 2px 12px oklch(0% 0 0 / .5); }
+.fullhero__cue i { width: 22px; height: 34px; border-radius: 12px; position: relative;
+  border: 2px solid color-mix(in srgb, var(--color-ink) 55%, transparent); }
+.fullhero__cue i::after { content: ""; position: absolute; left: 50%; top: 7px; width: 4px; height: 7px;
+  border-radius: 2px; background: var(--color-gold); transform: translateX(-50%);
+  animation: fh-wheel 1.7s ease-in-out infinite; }
+@keyframes fh-wheel { 0% { opacity: 0; top: 6px } 40% { opacity: 1 } 100% { opacity: 0; top: 17px } }
+.fullhero__cue:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) { .fullhero__cue i::after { animation: none; } }
+
+/* ---- the phase spine: this page's signature element ---- */
+.phase {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: 0 var(--space-xl);
+  position: relative;
+}
+.phase + .phase { margin-top: var(--space-2xl); }
+
+/* the connector line runs down the numeral gutter */
+.phase::before {
+  content: "";
+  position: absolute;
+  left: 0.6rem; top: 3.4rem; bottom: calc(-1 * var(--space-2xl) - 0.6rem);
+  width: 1px;
+  background: linear-gradient(180deg, var(--color-accent-deep), oklch(38% 0.03 249 / 0.2));
+}
+.phase:last-of-type::before { display: none; }
+
+.phase__num {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xl);
+  line-height: 1;
+  color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
+  padding-top: 0.15em;
+}
+.phase__years {
+  display: block;
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+  margin-top: var(--space-sm);
+}
+.phase__body { padding-bottom: var(--space-lg); }
+.phase__body h3 {
+  font-size: var(--text-2xl);
+  letter-spacing: -0.01em;
+  margin-bottom: var(--space-sm);
+}
+.phase__body > p { color: var(--color-ink-soft); margin: 0 0 var(--space-lg); max-width: 56ch; }
+
+.phase__out {
+  list-style: none; margin: 0; padding: 0 0 0 var(--space-lg);
+  display: grid; gap: var(--space-xs);
+  border-left: 2px solid var(--color-line);
+}
+.phase__out li { font-size: var(--text-sm); color: var(--color-ink-soft); }
+.phase__out li strong { color: var(--color-ink); font-weight: 500; }
+
+@media (max-width: 760px) {
+  .phase { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+  .phase::before { display: none; }
+  .phase__num { display: flex; align-items: baseline; gap: var(--space-md); padding-top: 0; }
+  .phase__years { margin-top: 0; }
+}
+
+/* ---- core objectives: numbered rows, no cards ---- */
+.obj { list-style: none; margin: 0; padding: 0; counter-reset: obj; }
+.obj li {
+  counter-increment: obj;
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: var(--space-md);
+  padding: var(--space-lg) 0;
+  border-bottom: var(--rule-hairline);
+  align-items: baseline;
+}
+.obj li:first-child { border-top: var(--rule-hairline); }
+.obj li::before {
+  content: counter(obj, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+.obj b { display: block; font-family: var(--font-display); font-weight: 600; margin-bottom: var(--space-2xs); }
+.obj span { color: var(--color-ink-soft); font-size: var(--text-sm); }
+@media (max-width: 620px) {
+  .obj li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
+}
+
+/* ---- paired fact columns ---- */
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xl); align-items: start; }
+@media (max-width: 860px) { .facts { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } }
+
+/* ---- week-shape bar ---- */
+.week { display: grid; gap: var(--space-sm); margin-top: var(--space-xl); }
+.week__row { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: var(--space-md); align-items: center; }
+.week__label { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-faint); }
+.week__bar { height: 10px; border-radius: var(--radius-pill); background: var(--color-paper-3); overflow: clip; }
+.week__bar i { display: block; height: 100%; background: var(--wb, var(--color-accent)); border-radius: var(--radius-pill); }
+@media (max-width: 620px) {
+  .week__row { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="snav" aria-label="Primary">
+  <div class="snav__bar">
+    <a class="snav__brand" href="index.html"><img src="assets/oti-mark.svg" alt=""><span><span class="g">Oasis</span>&nbsp;Tech</span></a>
+    <ul class="snav__links" id="snav-links">
+      <li><a href="program.html" aria-current="page">Program</a></li>
+      <li><a href="aviation.html">Aviation</a></li>
+      <li><a href="trades.html">Trades</a></li>
+      <li><a href="ownership.html">Ownership</a></li>
+      <li><a href="divisions.html">Divisions</a></li>
+      <li><a href="about.html">About</a></li>
+      <li class="snav__mobile-cta"><a href="admissions.html">Apply</a></li>
+    </ul>
+    <div class="snav__end">
+      <a class="btn snav__cta" href="admissions.html">Apply</a>
+      <button class="snav__toggle" type="button" aria-expanded="false" aria-controls="snav-links" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+<section class="fullhero" aria-label="Oasis Technical Institute — two trades, one institute">
+  <picture>
+    <source srcset="images/Flux2_00842_.webp" type="image/webp">
+    <img src="images/Flux2_00842_.png" width="1600" height="1066" fetchpriority="high" decoding="async"
+      alt="The Oasis Technical Institute campus at sunrise: an aviation flight line with training aircraft and helicopters on the left, a trades yard with a drilling rig and service trucks on the right, split by a central road beneath the banner 'Two Trades, One Institute'.">
+  </picture>
+  <a class="fullhero__cue" href="#program-start">
+    <span>The five-year program</span>
+    <i></i>
+  </a>
+</section>
+
+<header class="phead wing-gold" id="program-start">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Home</a> <span>/</span> <span>Program</span></p>
+    <h1>Five years, four phases, one exit that belongs to you.</h1>
+    <p class="lede">Two hundred weeks. The first eighty put everyone on both sides of campus —
+      airfield and trades yard. The next eighty turn that exposure into certification. The
+      last forty turn certification into ownership.</p>
+    <a class="btn" href="admissions.html">Start an application</a>
+  </div>
+</header>
+
+<section class="block wing-gold">
+  <div class="wrap">
+    <h2>The phase spine</h2>
+    <p class="lede">Every phase has an exit condition. You don't advance on time served —
+      you advance on demonstrated competence.</p>
+
+    <div class="phase">
+      <div class="phase__num">1.0<span class="phase__years">Weeks 1–80 · Years 1–2</span></div>
+      <div class="phase__body">
+        <h3>Shared core</h3>
+        <p>Nobody specialises yet. Everyone rotates through all eight trades and the full
+          aviation ground sequence, alternating four-week blocks between the yard and the
+          flight line. Safety and technical literacy come first because everything after
+          them depends on both.</p>
+        <ul class="phase__out">
+          <li><strong>NCCER Core</strong> — completed Year 1</li>
+          <li><strong>OSHA 30-hour Construction</strong> — completed Year 2</li>
+          <li><strong>AWS Certified Welder (CW)</strong> — target Year 2</li>
+          <li><strong>Private Pilot License, Airplane</strong> — Year 1, week 36</li>
+          <li><strong>Commercial Pilot, Instrument and Multi-Engine</strong> — Year 2</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="phase wing-water">
+      <div class="phase__num">2.0<span class="phase__years">Weeks 81–160 · Years 3–4</span></div>
+      <div class="phase__body">
+        <h3>Specialisation</h3>
+        <p>Now you choose depth. Most students take certifications from both sides rather
+          than one — the schedule is built to allow it, because a helicopter pilot who can
+          weld and a well driller who holds an A&amp;P are each worth more than either half.</p>
+        <ul class="phase__out">
+          <li><strong>Helicopter PPL, CPL and Instrument</strong> — Years 3–4</li>
+          <li><strong>A&amp;P Mechanic Certificate</strong> — Year 3, week 112</li>
+          <li><strong>Flight Instructor and Part 107 Remote Pilot</strong> — Years 3–4</li>
+          <li><strong>ASE Master Automobile plus T-series diesel</strong> — Year 4</li>
+          <li><strong>Plumbing and electrical apprenticeship registration</strong> — Year 3</li>
+          <li><strong>Well Driller (NGWA CWD) and Water Filtration (WQA)</strong> — Years 3–4</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="phase wing-ice">
+      <div class="phase__num">3.0<span class="phase__years">Weeks 161–200 · Year 5</span></div>
+      <div class="phase__body">
+        <h3>Capstone and transition</h3>
+        <p>Two tracks, declared in week 161. Track A places you inside a working Oasis
+          division as a paid apprentice. Track B gives you the year to build and defend a
+          business plan for a division of your own. Both tracks sit the same knowledge
+          certification.</p>
+        <ul class="phase__out">
+          <li><strong>ESOP and business-literacy intensive</strong> — weeks 165–166</li>
+          <li><strong>Knowledge certification assessment</strong> — weeks 176–178</li>
+          <li><strong>Track A</strong> — internship deep work inside a division</li>
+          <li><strong>Track B</strong> — business plan, committee review, capital request</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="phase wing-gold">
+      <div class="phase__num">4.0<span class="phase__years">After graduation</span></div>
+      <div class="phase__body">
+        <h3>Ownership</h3>
+        <p>Graduation is an ownership event, not a ceremony. Your ESOP enrolment completes,
+          the annuity opened on your first day keeps compounding, and you either join a
+          division as an employee-owner or open one under the Oasis name.</p>
+        <ul class="phase__out">
+          <li><strong>ESOP shares</strong> — vested on the plan schedule, see <a class="textlink" href="ownership.html">Ownership</a></li>
+          <li><strong>Annuity</strong> — opened at enrolment, funded by company revenue</li>
+          <li><strong>Division option</strong> — capital, brand and mentorship, see <a class="textlink" href="divisions.html">Divisions</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>What the core actually teaches</h2>
+    <p class="lede">Seven competencies every student carries out of the first two years,
+      regardless of which side of campus they end up on.</p>
+    <ul class="obj">
+      <li><b>Safety first</b><span>Apply safety protocols across aviation, trades and general
+        workplace environments. Recognise hazards, use PPE correctly, respond to emergencies.</span></li>
+      <li><b>Technical literacy</b><span>Read technical manuals, interpret schematics and
+        blueprints, perform dimensional math, use measurement instruments accurately.</span></li>
+      <li><b>Physical competence</b><span>Maintain the fitness that hands-on trade work and
+        flight operations actually require.</span></li>
+      <li><b>Communication and teamwork</b><span>Work in teams, communicate clearly under
+        pressure, and document work so the next person can rely on it.</span></li>
+      <li><b>Business fundamentals</b><span>Accounting, budgeting and contract basics — the
+        business side of skilled trades and aviation services.</span></li>
+      <li><b>Financial literacy</b><span>Personal finance, credit, debt avoidance, savings,
+        and how the ESOP and annuity model works in your favour.</span></li>
+      <li><b>Cross-disciplinary awareness</b><span>Foundational competence in both aviation
+        and trades — enough to make the specialisation decision with evidence instead of a guess.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="block wing-water">
+  <div class="wrap">
+    <h2>How close the instruction is</h2>
+    <div class="facts">
+      <div>
+        <div class="spec__scroll">
+          <table class="spec">
+            <caption>Maximum instructor-to-student ratios</caption>
+            <tbody>
+              <tr><th scope="row">Classroom instruction</th><td>25 : 1</td></tr>
+              <tr><th scope="row">Workshop and lab</th><td>12 : 1</td></tr>
+              <tr><th scope="row">Automotive bay</th><td>10 : 1</td></tr>
+              <tr><th scope="row">Welding lab</th><td>8 : 1</td></tr>
+              <tr><th scope="row">Flight training, dual</th><td>2 : 1</td></tr>
+              <tr><th scope="row">Flight training, solo supervised</th><td>1 : 1</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3>Cohorts, not lecture halls</h3>
+        <div class="prose">
+          <p>Ratios this tight are the reason the program runs five years instead of two. A
+            welding lab at 8:1 means an instructor watches your bead, not a room. A dual
+            flight lesson is one instructor and one student in the aircraft.</p>
+          <p>Progression is gated by pass/fail milestones with a published remediation
+            policy — falling behind triggers support and a mentor, not removal. Students
+            entering without a diploma or GED follow an integrated basic-skills pathway
+            during Year 1 at no extra cost.</p>
+        </div>
+        <a class="textlink" href="admissions.html">Read the admissions detail</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>The shape of a week</h2>
+    <p class="lede">Time on the airfield and time in the yard trade places as you move
+      through the program. Nobody is ever only one thing.</p>
+    <div class="week">
+      <div class="week__row">
+        <span class="week__label">Years 1–2</span>
+        <div class="week__bar" style="--wb: linear-gradient(90deg, var(--color-gold) 0 50%, var(--color-water) 50% 100%)"><i style="width:100%"></i></div>
+      </div>
+      <div class="week__row">
+        <span class="week__label">Year 3</span>
+        <div class="week__bar" style="--wb: linear-gradient(90deg, var(--color-gold) 0 58%, var(--color-water) 58% 100%)"><i style="width:100%"></i></div>
+      </div>
+      <div class="week__row">
+        <span class="week__label">Year 4</span>
+        <div class="week__bar" style="--wb: linear-gradient(90deg, var(--color-gold) 0 42%, var(--color-water) 42% 100%)"><i style="width:100%"></i></div>
+      </div>
+      <div class="week__row">
+        <span class="week__label">Year 5</span>
+        <div class="week__bar" style="--wb: var(--color-ice)"><i style="width:100%"></i></div>
+      </div>
+    </div>
+    <p class="note" style="margin-top: var(--space-lg)">
+      Gold = aviation wing · blue = trades wing · pale = capstone, where the split stops
+      mattering. Proportions are indicative of scheduled contact hours, not a fixed timetable.
+    </p>
+  </div>
+</section>
+
+<section class="endcta wing-gold">
+  <div class="wrap">
+    <div class="endcta__inner">
+      <p>Two hundred weeks is a long time. So is the rest of your working life.</p>
+      <a class="btn" href="admissions.html">Apply to Oasis Tech</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="sfoot">
+  <div class="wrap">
+    <div class="sfoot__mast">
+      <p class="sfoot__wordmark"><span class="g">Oasis</span> Technical <span class="w">Institute</span></p>
+      <p class="sfoot__tagline">Two trades. One institute. Ownership at the end.</p>
+    </div>
+    <ul class="sfoot__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="program.html">Program</a></li>
+      <li><a href="aviation.html">Aviation wing</a></li>
+      <li><a href="trades.html">Trades wing</a></li>
+      <li><a href="ownership.html">Ownership</a></li>
+      <li><a href="divisions.html">Divisions</a></li>
+      <li><a href="admissions.html">Admissions</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <p class="sfoot__legal">
+      <span>© Oasis Technical Institute</span>
+      <span>Employee-owned · ESOP</span>
+      <span>Program in development — certifications subject to FAA, state and accrediting-body approval.</span>
+    </p>
+  </div>
+</footer>
+
+<script src="js/site-nav.js"></script>
+</body>
+</html>

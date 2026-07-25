@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- OTI mark: one ring, two wings — aviation gold above, water-trade blue below -->
+  <defs>
+    <clipPath id="top"><path d="M2 2 L62 2 L2 62 Z"/></clipPath>
+    <clipPath id="bot"><path d="M62 2 L62 62 L2 62 Z"/></clipPath>
+  </defs>
+  <circle cx="32" cy="32" r="26" fill="none" stroke="#C9A76B" stroke-width="9" clip-path="url(#top)"/>
+  <circle cx="32" cy="32" r="26" fill="none" stroke="#3FA9DC" stroke-width="9" clip-path="url(#bot)"/>
+  <circle cx="32" cy="32" r="6" fill="#F4F1EA"/>
+</svg>

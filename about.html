@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About the Institute — Oasis Technical Institute</title>
+<meta name="description" content="Why Oasis exists, the two working companies it is built on, where the institute currently stands on funding and accreditation, and who governs it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="assets/oti-mark.svg">
+<meta property="og:title" content="About the Institute — Oasis Technical Institute">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/still_1.webp">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="css/site.css">
+<style>
+/* Hallmark · macrostructure: Letter · tone: cinematic-aspirational-trade
+ * H5 letter-hero knobs: salutation=greeting, body=3 paragraphs, signoff=typed name
+ * footer: Ft6 letter-close (page-local, replaces Ft1 — the macrostructure demands it)
+ * theme: custom dual-accent (see tokens.css stamp) · nav: N1b
+ * pre-emit critique: P5 H5 E5 S4 R5 V5
+ */
+
+/* ---- H5 letter hero ---- */
+.letter { padding: var(--space-4xl) 0 var(--space-2xl); }
+@media (max-width: 760px) { .letter { padding-top: var(--space-3xl); } }
+.letter__inner { max-width: 46rem; }
+.letter__salute {
+  font-family: var(--font-display); font-weight: 400; font-style: normal;
+  font-size: var(--text-2xl); line-height: 1.2; letter-spacing: -0.01em;
+  color: var(--color-ink-soft);
+  margin: 0 0 var(--space-lg);
+}
+.letter h1 {
+  font-size: var(--text-4xl);
+  max-width: 26ch;
+  margin-bottom: var(--space-xl);
+}
+.letter__body { font-size: var(--text-lg); line-height: 1.65; color: var(--color-ink-soft); }
+.letter__body p { margin: 0 0 var(--space-lg); }
+.letter__body strong { color: var(--color-ink); font-weight: 600; }
+.letter__body a { color: var(--color-gold); }
+.letter__sign {
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-lg);
+  border-top: var(--rule-hairline);
+}
+.letter__sign b {
+  display: block;
+  font-family: var(--font-display); font-weight: 600; font-style: normal;
+  font-size: var(--text-lg);
+}
+.letter__sign span {
+  font-family: var(--font-mono); font-size: var(--text-xs);
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-faint);
+}
+
+/* ---- the two founding companies ---- */
+.founders2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl); }
+@media (max-width: 860px) { .founders2 { grid-template-columns: minmax(0, 1fr); } }
+.fco {
+  border: 1px solid var(--color-line); border-radius: var(--radius-lg);
+  padding: var(--space-xl); background: var(--color-paper-2);
+  position: relative; overflow: clip;
+}
+.fco::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--fk, var(--color-gold)); }
+.fco--air { --fk: var(--color-gold); }
+.fco--water { --fk: var(--color-water); }
+.fco__mark { height: 92px; width: auto; margin-bottom: var(--space-lg); border-radius: var(--radius-sm); }
+.fco__mark--light { background: #fff; padding: 8px 14px; }
+.fco__mark--dark { border: 1px solid oklch(100% 0 0 / 0.14); box-shadow: 0 6px 20px oklch(0% 0 0 / 0.35); }
+.fco h3 { font-size: var(--text-xl); }
+.fco p { color: var(--color-ink-soft); font-size: var(--text-sm); margin: 0 0 var(--space-md); }
+.fco ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-xs); }
+.fco li { font-size: var(--text-sm); color: var(--color-ink-soft); padding-left: var(--space-md); position: relative; }
+.fco li::before {
+  content: ""; position: absolute; left: 0; top: 0.55em;
+  width: 6px; height: 6px; border-radius: 1px; background: var(--fk); opacity: 0.85;
+}
+
+/* ---- launch timeline ---- */
+.tl { display: grid; gap: 0; }
+.tl__row {
+  display: grid; grid-template-columns: minmax(0, 1fr) 10rem;
+  gap: var(--space-lg);
+  padding: var(--space-md) 0;
+  border-bottom: var(--rule-hairline);
+  align-items: baseline;
+}
+.tl__row:first-child { border-top: var(--rule-hairline); }
+.tl__row b { font-family: var(--font-body); font-weight: 500; }
+.tl__when {
+  font-family: var(--font-mono); font-size: var(--text-xs);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--color-ink-faint); text-align: right; white-space: nowrap;
+}
+@media (max-width: 620px) {
+  .tl__row { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
+  .tl__when { text-align: left; }
+}
+
+/* ---- funding split ---- */
+.fund { display: grid; gap: var(--space-sm); margin-top: var(--space-xl); }
+.fund__row { display: grid; grid-template-columns: 12rem minmax(0, 1fr) 5rem; gap: var(--space-md); align-items: center; }
+.fund__label { font-size: var(--text-sm); color: var(--color-ink-soft); }
+.fund__bar { height: 12px; background: var(--color-paper-3); border-radius: var(--radius-pill); overflow: clip; }
+.fund__bar i { display: block; height: 100%; background: var(--fb, var(--color-gold)); border-radius: var(--radius-pill); }
+.fund__amt { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--color-ink); font-variant-numeric: tabular-nums; text-align: right; }
+@media (max-width: 700px) {
+  .fund__row { grid-template-columns: minmax(0, 1fr) 5rem; }
+  .fund__bar { grid-column: 1 / -1; order: 3; }
+}
+
+/* ---- governance ---- */
+.gov { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl); }
+@media (max-width: 900px) { .gov { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); } }
+.gov div { border-top: 2px solid var(--color-ice); padding-top: var(--space-md); }
+.gov h3 { font-size: var(--text-lg); }
+.gov p { margin: 0; color: var(--color-ink-soft); font-size: var(--text-sm); }
+
+/* ---- Ft6 letter-close footer (page-local) ---- */
+.lfoot { border-top: var(--rule-hairline); margin-top: var(--space-2xl); padding: var(--space-3xl) 0 var(--space-2xl); }
+.lfoot__inner { max-width: 46rem; }
+.lfoot__close {
+  font-family: var(--font-display); font-weight: 600; font-style: normal;
+  font-size: var(--text-2xl); line-height: 1.15; letter-spacing: -0.01em;
+  margin: 0 0 var(--space-md);
+  overflow-wrap: anywhere; min-width: 0;
+}
+.lfoot__close .g { color: var(--color-gold); }
+.lfoot__close .w { color: var(--color-water); }
+.lfoot__ps { color: var(--color-ink-soft); font-size: var(--text-md); margin: 0 0 var(--space-xl); max-width: 58ch; }
+.lfoot__links {
+  display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-lg);
+  list-style: none; margin: 0 0 var(--space-lg); padding: 0;
+  border-top: var(--rule-hairline); padding-top: var(--space-lg);
+}
+.lfoot__links a {
+  font-family: var(--font-mono); font-size: var(--text-xs);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--color-ink-soft); text-decoration: none; white-space: nowrap;
+}
+.lfoot__links a:hover { color: var(--color-ink); }
+.lfoot__links a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.lfoot__legal {
+  font-family: var(--font-mono); font-size: var(--text-xs);
+  color: var(--color-ink-faint); margin: 0; line-height: 1.7;
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="snav" aria-label="Primary">
+  <div class="snav__bar">
+    <a class="snav__brand" href="index.html"><img src="assets/oti-mark.svg" alt=""><span><span class="g">Oasis</span>&nbsp;Tech</span></a>
+    <ul class="snav__links" id="snav-links">
+      <li><a href="program.html">Program</a></li>
+      <li><a href="aviation.html">Aviation</a></li>
+      <li><a href="trades.html">Trades</a></li>
+      <li><a href="ownership.html">Ownership</a></li>
+      <li><a href="divisions.html">Divisions</a></li>
+      <li><a href="about.html" aria-current="page">About</a></li>
+      <li class="snav__mobile-cta"><a href="admissions.html">Apply</a></li>
+    </ul>
+    <div class="snav__end">
+      <a class="btn snav__cta" href="admissions.html">Apply</a>
+      <button class="snav__toggle" type="button" aria-expanded="false" aria-controls="snav-links" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main" class="wing-gold">
+
+<header class="letter">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Home</a> <span>/</span> <span>About</span></p>
+    <div class="letter__inner">
+      <p class="letter__salute">To anyone who has been told the trades are a fallback,</p>
+      <h1>We are building the school we wanted to be able to send people to.</h1>
+      <div class="letter__body">
+        <p>Two companies started this. One flies — a flight school and commercial operator
+          training pilots and aircraft mechanics. One digs — a well, pump and water systems
+          service company that shows up when a family's water stops running. Between them they
+          had the same problem for years: <strong>the people they needed did not exist in
+          sufficient numbers, and the schools were not making them.</strong></p>
+        <p>The conventional options were all broken in the same direction. Community colleges
+          hand out degrees and few certifications. Trade schools hand out one or two
+          credentials, then nothing — no ownership, no retirement, no route to running your own
+          shop. Everybody graduates with debt and a narrow skill, into an industry desperate for
+          broad ones.</p>
+        <p>So the answer we landed on is deliberately strange: <strong>a five-year technical
+          institute that owns itself.</strong> An airfield on one side, a trades yard on the
+          other, and an employee stock ownership plan underneath the whole thing. Students are
+          not customers buying a credential — they are the workforce the company is investing
+          in, and eventually the shareholders it answers to. Nobody pays tuition. Everybody
+          leaves with certifications, shares, an annuity that has been growing since their first
+          week, and the option of <a href="divisions.html">capital to open their own
+          division</a>.</p>
+        <p>We are not going to oversell where this stands today. The institute is pre-launch:
+          funding is being raised, FAA certifications are in application, and the first campus
+          is not built yet. What exists already is two working companies, a full curriculum, a
+          legal and financial framework, and a straight answer to any question you ask about
+          the timeline.</p>
+      </div>
+      <div class="letter__sign">
+        <b>The founders</b>
+        <span>Oasis Technical Institute</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="block">
+  <div class="wrap">
+    <h2>The two companies underneath</h2>
+    <p class="lede">Not sponsors, not logos on a wall. The institute is built out of their
+      operations, their instructors and their job sites.</p>
+    <div class="founders2">
+
+      <div class="fco fco--air">
+        <img class="fco__mark fco__mark--light" src="images/alpine-aviation-logo.jpg" alt="Alpine Aviation logo">
+        <h3>Alpine Aviation</h3>
+        <p>A working flight school and commercial operator. It supplies the aviation wing's
+          instructors, its fleet model, and its flight-line culture.</p>
+        <ul>
+          <li>Fixed-wing and rotor flight instruction</li>
+          <li>Commercial operations experience</li>
+          <li>CFI / CFII instructors, A&amp;P with Inspection Authorization</li>
+          <li>The template for graduate-led aviation service divisions</li>
+        </ul>
+      </div>
+
+      <div class="fco fco--water">
+        <img class="fco__mark fco__mark--dark" src="images/oasis-well-pump-logo-2026.png" alt="Oasis Well Pump logo">
+        <h3>Oasis Well Pump</h3>
+        <p>A live well, pump and water systems service company. It supplies the trades wing's
+          journey-level instructors and the real job scopes the curriculum is written against.</p>
+        <ul>
+          <li>Well drilling and pump service</li>
+          <li>Water filtration and treatment systems</li>
+          <li>Field-experienced trade instructors</li>
+          <li>The most-funded shape of graduate-led division</li>
+        </ul>
+      </div>
+
+    </div>
+    <p style="margin-top: var(--space-xl)">
+      <a class="textlink" href="gallery.html">See both companies at work →</a>
+    </p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Where this actually stands</h2>
+    <p class="lede">The launch sequence, with nothing hidden. Months are counted from the close
+      of initial funding, not from today.</p>
+    <div class="tl">
+      <div class="tl__row"><b>Company formation and ESOP trust established</b><span class="tl__when">Months 0–3</span></div>
+      <div class="tl__row"><b>FAA Part 141 and Part 147 applications filed</b><span class="tl__when">Months 2–4</span></div>
+      <div class="tl__row"><b>Campus facility buildout</b><span class="tl__when">Months 3–8</span></div>
+      <div class="tl__row"><b>Aircraft, rig and equipment procurement</b><span class="tl__when">Months 6–10</span></div>
+      <div class="tl__row"><b>Faculty hiring across both wings</b><span class="tl__when">Months 6–10</span></div>
+      <div class="tl__row"><b>First cohort enrolment opens</b><span class="tl__when">Months 8–10</span></div>
+      <div class="tl__row"><b>First day of classes</b><span class="tl__when">Months 10–12</span></div>
+      <div class="tl__row"><b>First graduating class</b><span class="tl__when">Year 5</span></div>
+      <div class="tl__row"><b>First graduate-led divisions launched</b><span class="tl__when">Years 5–6</span></div>
+    </div>
+    <p class="note" style="margin-top: var(--space-lg)">
+      Accreditation and certification dates depend on regulators, not on us. Ask admissions for
+      the current status of any specific credential and you will get the real answer.
+    </p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>What the first campus costs</h2>
+    <p class="lede">Initial investment of $31.1 million covers campus, fleet, facilities and
+      working capital. Here is where it is planned to come from.</p>
+    <div class="fund">
+      <div class="fund__row">
+        <span class="fund__label">ESOP / SBA financing</span>
+        <div class="fund__bar" style="--fb: var(--color-gold)"><i style="width:100%"></i></div>
+        <span class="fund__amt">$15.0M</span>
+      </div>
+      <div class="fund__row">
+        <span class="fund__label">Strategic partners</span>
+        <div class="fund__bar" style="--fb: var(--color-water)"><i style="width:56%"></i></div>
+        <span class="fund__amt">$8.4M</span>
+      </div>
+      <div class="fund__row">
+        <span class="fund__label">Founder equity</span>
+        <div class="fund__bar" style="--fb: var(--color-ice)"><i style="width:33%"></i></div>
+        <span class="fund__amt">$5.0M</span>
+      </div>
+      <div class="fund__row">
+        <span class="fund__label">Government benefits, annual</span>
+        <div class="fund__bar" style="--fb: var(--color-gold-deep)"><i style="width:36%"></i></div>
+        <span class="fund__amt">$5.4M</span>
+      </div>
+    </div>
+    <p class="note" style="margin-top: var(--space-lg)">
+      Bar widths are proportional to the $15M anchor. Government benefits are recurring annual
+      support, not part of the $31.1M initial raise. Figures are from the institute's financial
+      model and are not an offer of securities.
+    </p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Who answers for it</h2>
+    <div class="gov">
+      <div>
+        <h3>Board of Directors</h3>
+        <p>Includes ESOP trustees who carry a fiduciary duty to plan participants — which
+          means to the students, once they vest.</p>
+      </div>
+      <div>
+        <h3>Institute leadership</h3>
+        <p>An Institute President with VPs for Academic, Operations and Finance, plus program
+          directors for the aviation and trades wings.</p>
+      </div>
+      <div>
+        <h3>Division Network Manager</h3>
+        <p>Oversees graduate-led divisions — quality audits, safety compliance and the
+          mentorship pairings.</p>
+      </div>
+    </div>
+    <div class="prose" style="margin-top: var(--space-xl)">
+      <p>An advisory board draws on practitioners from aviation, construction, energy and
+        employee ownership. The ESOP itself is ERISA-governed: independent trustee, annual
+        third-party valuation, mandatory participant disclosure. The
+        <a href="ownership.html">Ownership page</a> covers what that means for you specifically.</p>
+    </div>
+  </div>
+</section>
+
+<section class="endcta wing-water">
+  <div class="wrap">
+    <div class="endcta__inner">
+      <p>If this sounds like the school you wish had existed, it is not too late to be in the first cohort.</p>
+      <a class="btn" href="admissions.html">Apply to Oasis Tech</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="lfoot">
+  <div class="wrap">
+    <div class="lfoot__inner">
+      <p class="lfoot__close">Learn it with your <span class="g">hands</span>.<br>
+        Own it with your <span class="w">name</span>.</p>
+      <p class="lfoot__ps">P.S. — Every number on this site comes from the institute's own
+        planning documents. Where something is a projection, we have labelled it a projection.
+        Where a credential is not yet accredited, we have said so.</p>
+      <ul class="lfoot__links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="program.html">Program</a></li>
+        <li><a href="aviation.html">Aviation wing</a></li>
+        <li><a href="trades.html">Trades wing</a></li>
+        <li><a href="ownership.html">Ownership</a></li>
+        <li><a href="divisions.html">Divisions</a></li>
+        <li><a href="admissions.html">Admissions</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+      </ul>
+      <p class="lfoot__legal">
+        © Oasis Technical Institute · Employee-owned · ESOP<br>
+        Pre-launch. Program figures are planning projections and not an offer of securities.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/site-nav.js"></script>
+</body>
+</html>

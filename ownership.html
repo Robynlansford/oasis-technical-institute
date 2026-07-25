@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ownership, ESOP &amp; Annuity — Oasis Technical Institute</title>
+<meta name="description" content="Zero tuition debt, an annuity opened on your first day, and ESOP shares in the company that trained you. How employee ownership at Oasis actually works.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="assets/oti-mark.svg">
+<meta property="og:title" content="Ownership, ESOP &amp; Annuity — Oasis Technical Institute">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/still_6.webp">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="css/site.css">
+<style>
+/* Hallmark · macrostructure: Stat-Led · tone: cinematic-aspirational-trade
+ * H4 stat-led knobs: number=tabular display, qualifier=stacked-above, secondary=row of four
+ * T4 stat-strip knobs: layout=4-up, weight=display, qualifier=under
+ * theme: custom dual-accent (see tokens.css stamp) · nav: N1b · footer: Ft1
+ * pre-emit critique: P5 H5 E5 S5 R4 V5
+ */
+
+/* ---- H4: the number IS the hero ---- */
+.statfold { padding: var(--space-4xl) 0 var(--space-2xl); }
+@media (max-width: 760px) { .statfold { padding-top: var(--space-3xl); } }
+.statfold__q {
+  font-family: var(--font-mono); font-size: var(--text-xs);
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--color-ice); margin: 0 0 var(--space-md);
+}
+.statfold__n {
+  font-family: var(--font-display); font-weight: 700; font-style: normal;
+  font-size: var(--text-display);
+  line-height: 0.9; letter-spacing: -0.03em;
+  margin: 0 0 var(--space-lg);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere; min-width: 0;
+}
+.statfold__n .unit { color: var(--color-ice); }
+.statfold h1 {
+  font-size: var(--text-4xl);
+  max-width: 26ch;
+  margin-bottom: var(--space-lg);
+}
+
+/* ---- T4 stat strip ---- */
+.strip4 {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-lg);
+  border-top: var(--rule-hairline);
+  padding-top: var(--space-xl);
+  margin-top: var(--space-2xl);
+}
+@media (max-width: 900px) { .strip4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 460px) { .strip4 { grid-template-columns: minmax(0, 1fr); } }
+.s4 b {
+  display: block;
+  font-family: var(--font-display); font-weight: 700; font-style: normal;
+  font-size: var(--text-2xl); line-height: 1; letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: var(--space-xs);
+  color: var(--color-ink);
+}
+.s4 span { font-size: var(--text-sm); color: var(--color-ink-soft); }
+
+/* ---- three pillars ---- */
+.pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl); }
+@media (max-width: 900px) { .pillars { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); } }
+.pillar {
+  border: 1px solid var(--color-line); border-radius: var(--radius-lg);
+  background: var(--color-paper-2);
+  padding: var(--space-xl);
+  position: relative; overflow: clip;
+}
+.pillar::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 3px;
+  background: var(--pk, var(--color-gold));
+}
+.pillar--a { --pk: var(--color-gold); }
+.pillar--b { --pk: var(--color-water); }
+.pillar--c { --pk: var(--color-ice); }
+.pillar h3 { font-size: var(--text-xl); margin-bottom: var(--space-sm); }
+.pillar p { color: var(--color-ink-soft); font-size: var(--text-sm); margin: 0 0 var(--space-md); }
+.pillar dl { margin: 0; display: grid; gap: var(--space-xs); }
+.pillar dt {
+  font-family: var(--font-mono); font-size: var(--text-xs);
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-faint);
+}
+.pillar dd { margin: 0 0 var(--space-sm); font-size: var(--text-sm); }
+
+/* ---- vesting timeline ---- */
+.vest { display: grid; gap: 0; margin-top: var(--space-xl); }
+.vest__row {
+  display: grid; grid-template-columns: 10rem minmax(0, 1fr);
+  gap: var(--space-lg);
+  padding: var(--space-lg) 0;
+  border-bottom: var(--rule-hairline);
+  align-items: baseline;
+}
+.vest__row:first-child { border-top: var(--rule-hairline); }
+.vest__when {
+  font-family: var(--font-mono); font-size: var(--text-sm);
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ice);
+}
+.vest__row h3 { font-size: var(--text-lg); }
+.vest__row p { margin: 0; color: var(--color-ink-soft); font-size: var(--text-sm); max-width: 62ch; }
+@media (max-width: 700px) {
+  .vest__row { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
+}
+
+/* ---- comparison ---- */
+.vs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl); }
+@media (max-width: 800px) { .vs { grid-template-columns: minmax(0, 1fr); } }
+.vs__col { padding: var(--space-xl); border-radius: var(--radius-lg); border: 1px solid var(--color-line); }
+.vs__col--them { background: none; }
+.vs__col--us { background: linear-gradient(135deg, var(--color-paper-2), oklch(24% 0.045 250)); }
+.vs__col h3 { font-size: var(--text-lg); margin-bottom: var(--space-md); }
+.vs__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-sm); }
+.vs__col li { font-size: var(--text-sm); color: var(--color-ink-soft); padding-left: var(--space-lg); position: relative; }
+.vs__col--them li::before { content: "—"; position: absolute; left: 0; color: var(--color-ink-faint); }
+.vs__col--us li::before { content: "✓"; position: absolute; left: 0; color: var(--color-gold); }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="snav" aria-label="Primary">
+  <div class="snav__bar">
+    <a class="snav__brand" href="index.html"><img src="assets/oti-mark.svg" alt=""><span><span class="g">Oasis</span>&nbsp;Tech</span></a>
+    <ul class="snav__links" id="snav-links">
+      <li><a href="program.html">Program</a></li>
+      <li><a href="aviation.html">Aviation</a></li>
+      <li><a href="trades.html">Trades</a></li>
+      <li><a href="ownership.html" aria-current="page">Ownership</a></li>
+      <li><a href="divisions.html">Divisions</a></li>
+      <li><a href="about.html">About</a></li>
+      <li class="snav__mobile-cta"><a href="admissions.html">Apply</a></li>
+    </ul>
+    <div class="snav__end">
+      <a class="btn snav__cta" href="admissions.html">Apply</a>
+      <button class="snav__toggle" type="button" aria-expanded="false" aria-controls="snav-links" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main" class="wing-ice">
+
+<header class="statfold">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Home</a> <span>/</span> <span>Ownership</span></p>
+    <p class="statfold__q">Tuition debt at graduation</p>
+    <p class="statfold__n">$0<span class="unit">.00</span></p>
+    <h1>Because the company invests in its workforce instead of lending to it.</h1>
+    <p class="lede">Oasis is structured as an employee-owned company. Students are not
+      customers buying a credential — they are future shareholders the company is funding.
+      That single structural choice changes every number on this page.</p>
+    <a class="btn" href="admissions.html">Apply to Oasis Tech</a>
+
+    <div class="strip4">
+      <div class="s4"><b>$285K</b><span>Company investment in training per student, across five years</span></div>
+      <div class="s4"><b>~50%</b><span>Of that cost offset by government education and veteran benefits</span></div>
+      <div class="s4"><b>Year 4</b><span>ESOP enrolment completes</span></div>
+      <div class="s4"><b>Day 1</b><span>Annuity account opened at enrolment</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Three instruments, one graduate</h2>
+    <p class="lede">Ownership at Oasis is not a slogan on a wall. It is three separate
+      financial instruments that attach to you at three different moments.</p>
+    <div class="pillars">
+
+      <div class="pillar pillar--a">
+        <h3>ESOP shares</h3>
+        <p>The institute is owned by an Employee Stock Ownership Plan held in trust. Complete
+          Year 4 and you are enrolled as a participant — a beneficial owner of the company
+          that trained you.</p>
+        <dl>
+          <dt>Attaches</dt><dd>End of Year 4</dd>
+          <dt>Vesting</dt><dd>Per the plan's published schedule, ERISA-governed</dd>
+          <dt>Income</dt><dd>Dividends from company profit as declared</dd>
+        </dl>
+      </div>
+
+      <div class="pillar pillar--b">
+        <h3>Retirement annuity</h3>
+        <p>An annuity account is opened for you when you start, not when you finish. Company
+          revenue feeds it while you train, so it compounds through the five years you are
+          still a student.</p>
+        <dl>
+          <dt>Attaches</dt><dd>Day one of enrolment</dd>
+          <dt>Funded by</dt><dd>Company revenue, not student contribution</dd>
+          <dt>Effect</dt><dd>Your retirement account is older than your career</dd>
+        </dl>
+      </div>
+
+      <div class="pillar pillar--c">
+        <h3>No-debt tuition</h3>
+        <p>There is no tuition bill, no private loan, no income-share agreement. The company
+          carries the training cost as an investment in its own future workforce and division
+          network.</p>
+        <dl>
+          <dt>Attaches</dt><dd>Immediately — there is nothing to sign</dd>
+          <dt>Covered</dt><dd>Instruction, flight hours, shop time, certification exams</dd>
+          <dt>Trade-off</dt><dd>You commit five years; the company commits capital</dd>
+        </dl>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>When ownership actually lands</h2>
+    <p class="lede">The sequence is deliberate. You learn what a share is worth before you
+      hold one.</p>
+    <div class="vest">
+      <div class="vest__row">
+        <span class="vest__when">Week 1</span>
+        <div>
+          <h3>Annuity opened</h3>
+          <p>Your account is established during orientation and begins receiving company
+            contributions. Financial literacy is taught in the core curriculum specifically
+            so you can read your own statements.</p>
+        </div>
+      </div>
+      <div class="vest__row">
+        <span class="vest__when">Weeks 165–166</span>
+        <div>
+          <h3>ESOP and business-literacy intensive</h3>
+          <p>A two-week intensive on what employee ownership means in practice: how shares are
+            valued, how dividends are declared, what a trustee does, and what your rights as a
+            plan participant are.</p>
+        </div>
+      </div>
+      <div class="vest__row">
+        <span class="vest__when">End of Year 4</span>
+        <div>
+          <h3>ESOP enrolment</h3>
+          <p>On completion of Year 4 requirements you are enrolled as a plan participant.
+            Vesting then follows the plan schedule; the plan is ERISA-governed with an
+            independent trustee and annual valuation.</p>
+        </div>
+      </div>
+      <div class="vest__row">
+        <span class="vest__when">Graduation</span>
+        <div>
+          <h3>Three doors, all of them yours</h3>
+          <p>Join an existing division as an employee-owner, launch your own division with
+            Oasis capital behind it, or work independently while retaining shareholder status.
+            The shares and the annuity keep working in all three cases.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>What the model is worth</h2>
+    <div class="prose" style="margin-bottom: var(--space-xl)">
+      <p><strong>These are projections, not promises.</strong> They come from the institute's
+        financial model and depend on the division network reaching planned scale. Share value
+        is set by annual independent valuation; dividends are declared at the board's
+        discretion. Nothing on this page is an offer of securities or investment advice.</p>
+    </div>
+    <div class="spec__scroll">
+      <table class="spec">
+        <caption>Modelled graduate outcomes — projection, not guarantee</caption>
+        <thead>
+          <tr><th scope="col">Measure</th><th scope="col">Horizon</th><th scope="col">Modelled range</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">ESOP share value</th><td>Year 10</td><td>$60,000 – $120,000</td></tr>
+          <tr><th scope="row">Cumulative dividends</th><td>Year 10</td><td>$150,000 – $300,000</td></tr>
+          <tr><th scope="row">Annuity balance</th><td>Year 20</td><td>$150,000+</td></tr>
+          <tr><th scope="row">Student loan balance</th><td>Always</td><td>$0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>The honest comparison</h2>
+    <div class="vs">
+      <div class="vs__col vs__col--them">
+        <h3>A conventional path</h3>
+        <ul>
+          <li>Tuition paid up front or financed</li>
+          <li>One or two credentials on completion</li>
+          <li>Retirement saving starts after you are hired</li>
+          <li>No equity in the institution that trained you</li>
+          <li>Starting your own shop means finding your own capital</li>
+          <li>Debt service begins before your first full pay cheque</li>
+        </ul>
+      </div>
+      <div class="vs__col vs__col--us">
+        <h3>The Oasis path</h3>
+        <ul>
+          <li>No tuition, no loan, no income-share agreement</li>
+          <li>Up to 25 credentials across aviation and trades</li>
+          <li>Retirement saving starts in week one</li>
+          <li>ESOP participation from the end of Year 4</li>
+          <li>Division capital of $25K–$500K available on approval</li>
+          <li>Five years of your time is the price</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note" style="margin-top: var(--space-xl)">
+      Credential count assumes a student pursuing certifications on both sides of campus. See
+      <a class="textlink" href="aviation.html">Aviation</a> and
+      <a class="textlink" href="trades.html">Trades</a> for the full lists.
+    </p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Governance, in plain terms</h2>
+    <div class="prose">
+      <p>An ESOP is not a handshake. It is a qualified retirement plan under ERISA with legal
+        machinery attached: a trust that holds the shares, an independent trustee with a
+        fiduciary duty to participants, an annual third-party valuation, and mandatory
+        disclosure to participants.</p>
+      <p>Oasis governance runs through a Board of Directors that includes ESOP trustees, with
+        an Institute President and VPs for Academic, Operations and Finance beneath it. A
+        Division Network Manager oversees graduate-led divisions, and an advisory board draws
+        on aviation, construction, energy and employee-ownership practitioners.</p>
+      <p>Plan documents, the summary plan description and valuation reports are disclosed to
+        participants as ERISA requires. If you enrol, you get to read the actual paperwork —
+        not a brochure about it.</p>
+    </div>
+    <p style="margin-top: var(--space-xl)">
+      <a class="textlink" href="divisions.html">Next: how graduates get funded →</a>
+    </p>
+  </div>
+</section>
+
+<section class="endcta wing-gold">
+  <div class="wrap">
+    <div class="endcta__inner">
+      <p>You don't just graduate. You vest.</p>
+      <a class="btn" href="admissions.html">Apply to Oasis Tech</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="sfoot">
+  <div class="wrap">
+    <div class="sfoot__mast">
+      <p class="sfoot__wordmark"><span class="g">Oasis</span> Technical <span class="w">Institute</span></p>
+      <p class="sfoot__tagline">Two trades. One institute. Ownership at the end.</p>
+    </div>
+    <ul class="sfoot__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="program.html">Program</a></li>
+      <li><a href="aviation.html">Aviation wing</a></li>
+      <li><a href="trades.html">Trades wing</a></li>
+      <li><a href="ownership.html">Ownership</a></li>
+      <li><a href="divisions.html">Divisions</a></li>
+      <li><a href="admissions.html">Admissions</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <p class="sfoot__legal">
+      <span>© Oasis Technical Institute</span>
+      <span>Employee-owned · ESOP</span>
+      <span>Figures on this page are financial-model projections, not guarantees, and are not an offer of securities.</span>
+    </p>
+  </div>
+</footer>
+
+<script src="js/site-nav.js"></script>
+</body>
+</html>

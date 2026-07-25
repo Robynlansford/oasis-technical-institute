@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Launch a Division — Oasis Technical Institute</title>
+<meta name="description" content="Graduates can open their own Oasis division with $25K–$500K in seed capital, brand licensing, insurance, supply chain and a 12-month mentorship. Here is the approval process and the terms.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="assets/oti-mark.svg">
+<meta property="og:title" content="Launch a Division — Oasis Technical Institute">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/still_7.webp">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="css/site.css">
+<style>
+/* Hallmark · macrostructure: Bento Grid · tone: cinematic-aspirational-trade
+ * F1 bento knobs: tiles=7, spans=irregular, border=hairline all
+ * F3 spec-sheet knobs: columns=3, rules=every row, numbers=tabular
+ * theme: custom dual-accent (see tokens.css stamp) · nav: N1b · footer: Ft1
+ * pre-emit critique: P5 H4 E5 S5 R5 V5
+ */
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+.tile {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  background: var(--color-paper-2);
+  min-width: 0;
+  display: flex; flex-direction: column;
+  transition: border-color var(--dur-med) var(--ease-out);
+}
+.tile:hover { border-color: var(--color-accent-deep); }
+
+.tile--wide  { grid-column: span 4; }
+.tile--half  { grid-column: span 3; }
+.tile--third { grid-column: span 2; }
+.tile--tall  { grid-column: span 2; grid-row: span 2; }
+
+@media (max-width: 1000px) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile--wide, .tile--half { grid-column: span 2; }
+  .tile--third { grid-column: span 1; }
+  .tile--tall { grid-column: span 2; grid-row: auto; }
+}
+@media (max-width: 560px) {
+  .bento { grid-template-columns: minmax(0, 1fr); }
+  .tile--wide, .tile--half, .tile--third, .tile--tall { grid-column: span 1; }
+  .tile { padding: var(--space-lg); }
+}
+
+.tile__k {
+  font-family: var(--font-mono); font-size: var(--text-xs);
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--color-accent); margin: 0 0 var(--space-sm);
+}
+.tile h3 { font-size: var(--text-xl); letter-spacing: -0.01em; margin-bottom: var(--space-sm); }
+.tile--wide h3 { font-size: var(--text-2xl); }
+.tile p { color: var(--color-ink-soft); font-size: var(--text-sm); margin: 0 0 var(--space-md); }
+.tile p:last-child { margin-bottom: 0; }
+.tile__big {
+  font-family: var(--font-display); font-weight: 700; font-style: normal;
+  font-size: var(--text-2xl); line-height: 1; letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  margin: 0 0 var(--space-sm); color: var(--color-ink);
+  overflow-wrap: anywhere; min-width: 0;
+}
+.tile ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-xs); }
+.tile li { font-size: var(--text-sm); color: var(--color-ink-soft); padding-left: var(--space-md); position: relative; }
+.tile li::before {
+  content: ""; position: absolute; left: 0; top: 0.55em;
+  width: 6px; height: 6px; border-radius: 1px; background: var(--color-accent); opacity: 0.85;
+}
+
+/* ---- approval gate sequence ---- */
+.gates { counter-reset: gate; display: grid; gap: var(--space-md); }
+.gate {
+  counter-increment: gate;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) 9rem;
+  gap: var(--space-lg); align-items: baseline;
+  border: 1px solid var(--color-line); border-radius: var(--radius-md);
+  padding: var(--space-lg) var(--space-xl);
+  transition: border-color var(--dur-med) var(--ease-out), transform var(--dur-med) var(--ease-out);
+}
+.gate:hover { border-color: var(--color-water-deep); transform: translateX(4px); }
+.gate::before {
+  content: counter(gate, decimal-leading-zero);
+  font-family: var(--font-mono); font-size: var(--text-lg); color: var(--color-water);
+  font-variant-numeric: tabular-nums;
+}
+.gate h3 { font-size: var(--text-lg); margin-bottom: var(--space-2xs); }
+.gate p { margin: 0; color: var(--color-ink-soft); font-size: var(--text-sm); }
+.gate__when {
+  font-family: var(--font-mono); font-size: var(--text-xs);
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-faint);
+  text-align: right;
+}
+@media (max-width: 800px) {
+  .gate { grid-template-columns: auto minmax(0, 1fr); padding: var(--space-lg); }
+  .gate__when { grid-column: 2; text-align: left; margin-top: var(--space-xs); }
+}
+
+/* ---- outcome band ---- */
+.outcomes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); }
+@media (max-width: 900px) { .outcomes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 460px) { .outcomes { grid-template-columns: minmax(0, 1fr); } }
+.outcome { border-top: 2px solid var(--oc, var(--color-line)); padding-top: var(--space-md); }
+.outcome h3 { font-size: var(--text-lg); }
+.outcome p { margin: 0; color: var(--color-ink-soft); font-size: var(--text-sm); }
+.outcome--yes  { --oc: var(--color-gold); }
+.outcome--cond { --oc: var(--color-ice); }
+.outcome--defer{ --oc: var(--color-water); }
+.outcome--no   { --oc: var(--color-line); }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="snav" aria-label="Primary">
+  <div class="snav__bar">
+    <a class="snav__brand" href="index.html"><img src="assets/oti-mark.svg" alt=""><span><span class="g">Oasis</span>&nbsp;Tech</span></a>
+    <ul class="snav__links" id="snav-links">
+      <li><a href="program.html">Program</a></li>
+      <li><a href="aviation.html">Aviation</a></li>
+      <li><a href="trades.html">Trades</a></li>
+      <li><a href="ownership.html">Ownership</a></li>
+      <li><a href="divisions.html" aria-current="page">Divisions</a></li>
+      <li><a href="about.html">About</a></li>
+      <li class="snav__mobile-cta"><a href="admissions.html">Apply</a></li>
+    </ul>
+    <div class="snav__end">
+      <a class="btn snav__cta" href="admissions.html">Apply</a>
+      <button class="snav__toggle" type="button" aria-expanded="false" aria-controls="snav-links" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main" class="wing-water">
+
+<header class="phead">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Home</a> <span>/</span> <span>Divisions</span></p>
+    <h1>Hang your own sign. Keep the backing.</h1>
+    <p class="lede">Graduates who pass the knowledge certification and get a business plan
+      approved can open an Oasis division anywhere — with capital, brand, insurance, supply
+      chain and a mentor attached. You run it. Oasis stands behind it.</p>
+    <a class="btn" href="admissions.html">Start the five-year route</a>
+  </div>
+</header>
+
+<section class="block">
+  <div class="wrap">
+    <h2>What the launch package contains</h2>
+    <p class="lede">Not advice and a pat on the back. Seven concrete things, in writing.</p>
+
+    <div class="bento">
+
+      <div class="tile tile--wide">
+        <p class="tile__k">Seed capital</p>
+        <p class="tile__big">$25,000 – $500,000</p>
+        <h3>Sized to what the division actually needs</h3>
+        <p>Capital is scoped to the division type, not handed out as a flat grant. An aviation
+          services division buying an airframe sits at the top of the range; a trades services
+          division buying vehicles and tooling sits at the bottom.</p>
+        <ul>
+          <li><strong>Aviation services</strong> — $100,000 to $500,000, aircraft acquisition</li>
+          <li><strong>Well and water</strong> — $50,000 to $200,000, rig, pump equipment, vehicles</li>
+          <li><strong>Trades services</strong> — $25,000 to $150,000, equipment, vehicles, tools</li>
+        </ul>
+      </div>
+
+      <div class="tile tile--tall">
+        <p class="tile__k">Revenue share</p>
+        <p class="tile__big">5–15%</p>
+        <h3>Until 1.5× repaid, then 2–3%</h3>
+        <p>Oasis takes a share of gross revenue that varies by division type and capital
+          provided. It runs until cumulative payments equal one and a half times the seed
+          capital, then drops to a long-term 2–3%.</p>
+        <p>No personal guarantee on the seed capital. The division carries the obligation, not
+          your house.</p>
+      </div>
+
+      <div class="tile tile--third">
+        <p class="tile__k">Brand</p>
+        <h3>Oasis licensing</h3>
+        <p>Use of the Oasis name and reputation on an initial three-year term, renewable.
+          Customers already know the mark.</p>
+      </div>
+
+      <div class="tile tile--third">
+        <p class="tile__k">Mentorship</p>
+        <h3>12 months, paired</h3>
+        <p>A twelve-month mentorship with an experienced division operator who has already run
+          the mistakes you are about to make.</p>
+      </div>
+
+      <div class="tile tile--half">
+        <p class="tile__k">Legal and insurance</p>
+        <h3>The paperwork, pre-built</h3>
+        <p>Standard operating agreement, compliance checklist, and company-negotiated rates on
+          general liability, workers' compensation and professional liability. Aviation
+          divisions add hull and liability cover.</p>
+      </div>
+
+      <div class="tile tile--half">
+        <p class="tile__k">Supply chain</p>
+        <h3>Buy at network prices</h3>
+        <p>Access to bulk purchasing agreements for materials, parts and equipment — the single
+          biggest margin advantage a one-truck operation normally cannot get.</p>
+      </div>
+
+      <div class="tile tile--wide">
+        <p class="tile__k">Quality oversight</p>
+        <h3>The part that protects everyone</h3>
+        <p>Annual audits, customer satisfaction monitoring and safety compliance checks. This
+          is the trade: the brand only stays worth licensing if every division holds the
+          standard. Oversight is the price of the name, and it is the reason the name
+          is worth having.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>How approval works</h2>
+    <p class="lede">Four gates in Year 5. Nothing about this is automatic — the review panel
+      turns people down, and the alternative is a paid internship, not the door.</p>
+
+    <div class="gates">
+      <div class="gate">
+        <div>
+          <h3>Qualify</h3>
+          <p>Pass the knowledge certification assessment, complete all Year 4 certification
+            requirements, and hold a clean safety and conduct record.</p>
+        </div>
+        <span class="gate__when">Weeks 176–178</span>
+      </div>
+      <div class="gate">
+        <div>
+          <h3>Submit</h3>
+          <p>Business plan, personal statement, knowledge certification results, letters of
+            reference, and a capital request with a use-of-funds breakdown.</p>
+        </div>
+        <span class="gate__when">Week 173</span>
+      </div>
+      <div class="gate">
+        <div>
+          <h3>Defend</h3>
+          <p>Fifteen-minute presentation and fifteen minutes of questions before a review panel
+            of three to five Oasis leaders. Judged on market opportunity, financial viability,
+            your own competency, brand alignment and risk mitigation.</p>
+        </div>
+        <span class="gate__when">Week 174</span>
+      </div>
+      <div class="gate">
+        <div>
+          <h3>Launch</h3>
+          <p>On approval: entity formation, capital release against the use-of-funds schedule,
+            insurance binding, brand licence execution, and your mentor assignment.</p>
+        </div>
+        <span class="gate__when">Post-graduation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Four possible answers</h2>
+    <p class="lede">The panel returns one of these. Three of the four keep you moving.</p>
+    <div class="outcomes">
+      <div class="outcome outcome--yes">
+        <h3>Approve</h3>
+        <p>Full approval. Proceed to entity formation and capital release.</p>
+      </div>
+      <div class="outcome outcome--cond">
+        <h3>Approve with conditions</h3>
+        <p>Named requirements first — additional training, revised financials — then launch.</p>
+      </div>
+      <div class="outcome outcome--defer">
+        <h3>Defer</h3>
+        <p>Ninety-day review period. Resubmit with improvements; most deferrals are financial
+          modelling, not competence.</p>
+      </div>
+      <div class="outcome outcome--no">
+        <h3>Decline</h3>
+        <p>Transition to the Track A internship path inside an existing division. You still
+          graduate, still hold every certification, still vest.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Division types and what they need</h2>
+    <div class="spec__scroll">
+      <table class="spec">
+        <caption>Capital, licensing and insurance by division type</caption>
+        <thead>
+          <tr><th scope="col">Division type</th><th scope="col">Seed range</th><th scope="col">Licensing and cover</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Aviation services</th>
+            <td>$100K – $500K</td>
+            <td>FAA operating authority as applicable, hull and liability insurance, A&amp;P oversight</td>
+          </tr>
+          <tr>
+            <th scope="row">Well and water systems</th>
+            <td>$50K – $200K</td>
+            <td>State well driller licence, pump installer registration, general liability</td>
+          </tr>
+          <tr>
+            <th scope="row">Plumbing and electrical service</th>
+            <td>$25K – $150K</td>
+            <td>State contractor licence, bonding, workers' compensation</td>
+          </tr>
+          <tr>
+            <th scope="row">Fabrication and construction</th>
+            <td>$25K – $150K</td>
+            <td>Contractor licence, welding certification currency, general liability</td>
+          </tr>
+          <tr>
+            <th scope="row">Auto and diesel service</th>
+            <td>$25K – $150K</td>
+            <td>State repair registration, garage-keepers cover, environmental compliance</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top: var(--space-lg)">
+      Licensing is state-administered and varies by jurisdiction. Ranges are from the
+      institute's division framework and are subject to review at the time of application.
+      Nothing here is a franchise offering or an offer of securities.
+    </p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>The spin-off clause</h2>
+    <div class="prose">
+      <p>Divisions operate under the Oasis umbrella initially, with the option to spin off
+        later. That is written in from the start, and it is deliberate: a network held together
+        by a contract nobody can leave is not a network, it is a trap.</p>
+      <p>If you spin off, your ESOP participation and your annuity are unaffected — they belong
+        to you as a graduate, not to your division. The revenue-share obligation on capital
+        already advanced survives the spin-off until it is satisfied.</p>
+      <p>The network's growth model runs on this working: graduates open divisions, divisions
+        generate service revenue, revenue share funds the next cohort's training. Every
+        division that succeeds pays for students who have not enrolled yet.</p>
+    </div>
+    <p style="margin-top: var(--space-xl)">
+      <a class="textlink" href="ownership.html">← How the ESOP and annuity work</a>
+    </p>
+  </div>
+</section>
+
+<section class="endcta wing-gold">
+  <div class="wrap">
+    <div class="endcta__inner">
+      <p>Take the certification, the brand, and the backing.</p>
+      <a class="btn" href="admissions.html">Apply to Oasis Tech</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="sfoot">
+  <div class="wrap">
+    <div class="sfoot__mast">
+      <p class="sfoot__wordmark"><span class="g">Oasis</span> Technical <span class="w">Institute</span></p>
+      <p class="sfoot__tagline">Two trades. One institute. Ownership at the end.</p>
+    </div>
+    <ul class="sfoot__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="program.html">Program</a></li>
+      <li><a href="aviation.html">Aviation wing</a></li>
+      <li><a href="trades.html">Trades wing</a></li>
+      <li><a href="ownership.html">Ownership</a></li>
+      <li><a href="divisions.html">Divisions</a></li>
+      <li><a href="admissions.html">Admissions</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <p class="sfoot__legal">
+      <span>© Oasis Technical Institute</span>
+      <span>Employee-owned · ESOP</span>
+      <span>Division terms are indicative and set at application. Not a franchise offering.</span>
+    </p>
+  </div>
+</footer>
+
+<script src="js/site-nav.js"></script>
+</body>
+</html>

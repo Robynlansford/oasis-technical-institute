@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "oti-site",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "53171", "--bind", "127.0.0.1"],
+      "port": 53171,
+      "autoPort": true
+    }
+  ]
+}

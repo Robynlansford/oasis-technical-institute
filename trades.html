@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trades Wing — Oasis Technical Institute</title>
+<meta name="description" content="Eight trades, fourteen credentials: metal fabrication, construction, well drilling, pump service, water filtration, plumbing, electrical, and auto & diesel. Stack as many as you can carry.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="assets/oti-mark.svg">
+<meta property="og:title" content="Trades Wing — Oasis Technical Institute">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/still_4.webp">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="css/site.css">
+<style>
+/* Hallmark · macrostructure: Catalogue · tone: cinematic-aspirational-trade
+ * H1 marquee knobs: size=xl, alignment=left-bias, underlay=rule below
+ * F6 card-grid knobs: ratio=4/3 landscape, density=4-up, micro-action=View →
+ * theme: custom dual-accent (see tokens.css stamp) · nav: N1b · footer: Ft1
+ * pre-emit critique: P5 H4 E5 S5 R5 V5
+ */
+
+/* ---- H1 marquee: statement fills the fold, rule beneath ---- */
+.marquee { padding: var(--space-4xl) 0 var(--space-2xl); }
+@media (max-width: 760px) { .marquee { padding-top: var(--space-3xl); } }
+.marquee h1 {
+  font-size: var(--text-display-s);
+  max-width: 24ch;
+  margin-bottom: var(--space-xl);
+}
+.marquee__rule { border: 0; border-top: 2px solid var(--color-water); margin: var(--space-xl) 0 0; }
+
+/* ---- the catalogue: 8 uniform entries, index energy ---- */
+.cat {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--color-line);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  overflow: clip;
+}
+@media (max-width: 1000px) { .cat { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px)  { .cat { grid-template-columns: minmax(0, 1fr); } }
+
+.cat__item {
+  background: var(--color-paper);
+  padding: var(--space-lg);
+  display: flex; flex-direction: column; gap: var(--space-sm);
+  min-width: 0;
+  transition: background-color var(--dur-med) var(--ease-out);
+}
+.cat__item:hover { background: var(--color-paper-2); }
+.cat__no {
+  font-family: var(--font-mono); font-size: var(--text-xs);
+  letter-spacing: 0.12em; color: var(--color-water);
+  font-variant-numeric: tabular-nums;
+}
+.cat__item h3 {
+  font-size: var(--text-xl); letter-spacing: -0.01em;
+  margin: 0; overflow-wrap: anywhere; min-width: 0;
+}
+.cat__item p { margin: 0; font-size: var(--text-sm); color: var(--color-ink-soft); flex: 1; }
+.cat__creds { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2xs); }
+.cat__creds li {
+  font-family: var(--font-mono); font-size: var(--text-xs);
+  color: var(--color-ink-faint); letter-spacing: 0.04em;
+  padding-left: var(--space-md); position: relative;
+}
+.cat__creds li::before {
+  content: ""; position: absolute; left: 0; top: 0.5em;
+  width: 6px; height: 6px; border-radius: 1px; background: var(--color-water); opacity: 0.8;
+}
+
+/* ---- picture pair ---- */
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); }
+@media (max-width: 760px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.pair figure { margin: 0; }
+.pair img {
+  width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+  border-radius: var(--radius-md); border: 1px solid var(--color-line);
+}
+.pair figcaption {
+  font-family: var(--font-mono); font-size: var(--text-xs);
+  color: var(--color-ink-faint); margin-top: var(--space-sm); letter-spacing: 0.06em;
+}
+
+/* ---- shop row ---- */
+.shops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl); }
+@media (max-width: 900px) { .shops { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); } }
+.shop { border-top: 2px solid var(--color-water); padding-top: var(--space-md); }
+.shop h3 { font-size: var(--text-lg); }
+.shop p { color: var(--color-ink-soft); font-size: var(--text-sm); margin: 0; }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="snav" aria-label="Primary">
+  <div class="snav__bar">
+    <a class="snav__brand" href="index.html"><img src="assets/oti-mark.svg" alt=""><span><span class="g">Oasis</span>&nbsp;Tech</span></a>
+    <ul class="snav__links" id="snav-links">
+      <li><a href="program.html">Program</a></li>
+      <li><a href="aviation.html">Aviation</a></li>
+      <li><a href="trades.html" aria-current="page">Trades</a></li>
+      <li><a href="ownership.html">Ownership</a></li>
+      <li><a href="divisions.html">Divisions</a></li>
+      <li><a href="about.html">About</a></li>
+      <li class="snav__mobile-cta"><a href="admissions.html">Apply</a></li>
+    </ul>
+    <div class="snav__end">
+      <a class="btn snav__cta" href="admissions.html">Apply</a>
+      <button class="snav__toggle" type="button" aria-expanded="false" aria-controls="snav-links" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main" class="wing-water">
+
+<header class="marquee">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Home</a> <span>/</span> <span>Trades wing</span></p>
+    <h1>Eight trades. Fourteen credentials. One yard.</h1>
+    <p class="lede">The trades that keep the West running — steel, water, power, engines. You
+      rotate through all eight in the first two years, then take as many to certification as
+      you can carry.</p>
+    <a class="btn" href="admissions.html">Apply to the trades wing</a>
+    <hr class="marquee__rule">
+  </div>
+</header>
+
+<section class="block" style="border-top: none">
+  <div class="wrap">
+    <h2>The catalogue</h2>
+    <p class="lede">Every entry is a real bay on the yard with a real credential attached.
+      Nothing here is a survey course.</p>
+    <div class="cat">
+
+      <article class="cat__item">
+        <span class="cat__no">01</span>
+        <h3>Metal fabrication</h3>
+        <p>Cutting, forming and joining steel — layout, fit-up and structural welding across
+          stick, MIG and TIG.</p>
+        <ul class="cat__creds">
+          <li>AWS Certified Welder · Y2</li>
+          <li>AWS CWI Fundamentals · Y4</li>
+        </ul>
+      </article>
+
+      <article class="cat__item">
+        <span class="cat__no">02</span>
+        <h3>General construction</h3>
+        <p>Framing, concrete, blueprint reading and site layout — the sequence a building
+          actually gets built in.</p>
+        <ul class="cat__creds">
+          <li>NCCER Core · Y1</li>
+          <li>NCCER Carpentry L1 · Y3</li>
+          <li>OSHA 30-hour · Y2</li>
+        </ul>
+      </article>
+
+      <article class="cat__item">
+        <span class="cat__no">03</span>
+        <h3>Well drilling</h3>
+        <p>Rig operation, formation logging, casing and development — finding water and
+          bringing it up to standard.</p>
+        <ul class="cat__creds">
+          <li>NGWA Certified Well Driller · Y4</li>
+        </ul>
+      </article>
+
+      <article class="cat__item">
+        <span class="cat__no">04</span>
+        <h3>Pump service</h3>
+        <p>Submersible and jet pump diagnosis, pull-and-replace, pressure systems and
+          controls — the trade Oasis was founded on.</p>
+        <ul class="cat__creds">
+          <li>Pump service competency · Y3</li>
+          <li>Equipment operation · Y3</li>
+        </ul>
+      </article>
+
+      <article class="cat__item">
+        <span class="cat__no">05</span>
+        <h3>Water filtration</h3>
+        <p>Water chemistry, testing, softeners, RO and whole-house treatment design for real
+          well-water conditions.</p>
+        <ul class="cat__creds">
+          <li>WQA water treatment · Y3</li>
+        </ul>
+      </article>
+
+      <article class="cat__item">
+        <span class="cat__no">06</span>
+        <h3>Plumbing</h3>
+        <p>Supply and DWV systems, code, fixture setting and service work — on a registered
+          apprenticeship with documented hours.</p>
+        <ul class="cat__creds">
+          <li>Apprenticeship registration · Y3</li>
+          <li>Documented hours toward licensure</li>
+        </ul>
+      </article>
+
+      <article class="cat__item">
+        <span class="cat__no">07</span>
+        <h3>Electrical</h3>
+        <p>Residential and light commercial wiring, panels, motor controls and code — also a
+          registered apprenticeship track.</p>
+        <ul class="cat__creds">
+          <li>Apprenticeship registration · Y3</li>
+          <li>Documented hours toward licensure</li>
+        </ul>
+      </article>
+
+      <article class="cat__item">
+        <span class="cat__no">08</span>
+        <h3>Auto &amp; diesel</h3>
+        <p>Engines, drivetrain, electrical diagnosis and heavy-duty diesel — the shop that
+          keeps every other division's fleet moving.</p>
+        <ul class="cat__creds">
+          <li>ASE A1 · A2 · T4 · T8 · Y3</li>
+          <li>ASE Master Automobile · Y4</li>
+          <li>ASE T-series heavy · Y4</li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Water is the through-line</h2>
+    <div class="pair" style="margin-bottom: var(--space-xl)">
+      <figure>
+        <img loading="lazy" src="images/hero-image.png" alt="Well drilling rig truck set up on a job site">
+        <figcaption>Drilling · finding the water</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="images/water-filtration.jpg" alt="Water filtration system installed in a utility space">
+        <figcaption>Filtration · making it drinkable</figcaption>
+      </figure>
+    </div>
+    <div class="prose">
+      <p>Four of the eight trades chain together into one service: drill the well, set the
+        pump, plumb the system, treat the water. A graduate who holds all four can walk onto
+        a rural property and solve the whole problem instead of subcontracting three quarters
+        of it.</p>
+      <p>That chain is also the most common shape of a graduate-led division — which is why
+        the well/water division is the one Oasis funds most often. See
+        <a href="divisions.html">Divisions</a> for the capital ranges.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Full trades certification timeline</h2>
+    <div class="spec__scroll">
+      <table class="spec">
+        <caption>Fourteen trades credentials and their target weeks</caption>
+        <thead>
+          <tr><th scope="col">Certification</th><th scope="col">Year</th><th scope="col">Target week</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">NCCER Core</th><td>Year 1</td><td>W20</td></tr>
+          <tr><th scope="row">OSHA 30-hour Construction</th><td>Year 2</td><td>W75</td></tr>
+          <tr><th scope="row">AWS Certified Welder (CW)</th><td>Year 2</td><td>W76</td></tr>
+          <tr><th scope="row">NCCER Carpentry Level 1</th><td>Year 3</td><td>W88</td></tr>
+          <tr><th scope="row">Forklift and scissor lift</th><td>Year 3</td><td>W88</td></tr>
+          <tr><th scope="row">ASE A1, A2, T4, T8</th><td>Year 3</td><td>W92</td></tr>
+          <tr><th scope="row">Water Filtration (WQA)</th><td>Year 3</td><td>W100</td></tr>
+          <tr><th scope="row">Plumbing apprenticeship registration</th><td>Year 3</td><td>W104</td></tr>
+          <tr><th scope="row">Electrical apprenticeship registration</th><td>Year 3</td><td>W108</td></tr>
+          <tr><th scope="row">AWS CWI Fundamentals</th><td>Year 4</td><td>W124</td></tr>
+          <tr><th scope="row">ASE Master Automobile</th><td>Year 4</td><td>W128</td></tr>
+          <tr><th scope="row">ASE T-series, medium/heavy</th><td>Year 4</td><td>W128</td></tr>
+          <tr><th scope="row">Well Driller (NGWA CWD)</th><td>Year 4</td><td>W130</td></tr>
+          <tr><th scope="row">Trades Knowledge Certification</th><td>Year 4</td><td>W138</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top: var(--space-lg)">
+      Apprenticeship registration and contractor licensure are state-administered; hour
+      requirements and reciprocity vary by state. Accreditation with NCCER, AWS and the ASE
+      Education Foundation is in progress.
+    </p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Shop row</h2>
+    <div class="shops">
+      <div class="shop">
+        <h3>Welding lab · 8:1</h3>
+        <p>Individual booths with fume extraction. An instructor watches your bead, not the
+          room.</p>
+      </div>
+      <div class="shop">
+        <h3>Automotive bays · 10:1</h3>
+        <p>Lifts, diagnostic equipment and a heavy-duty bay sized for diesel.</p>
+      </div>
+      <div class="shop">
+        <h3>Workshop and lab · 12:1</h3>
+        <p>Construction, plumbing and electrical mock-up walls — build it, inspect it, tear
+          it out, build it again.</p>
+      </div>
+    </div>
+    <p class="note" style="margin-top: var(--space-xl)">
+      Ratios are program maximums. See <a class="textlink" href="program.html">the program page</a>
+      for the full table.
+    </p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="pair">
+      <figure>
+        <img loading="lazy" src="images/well-pump-service.png" alt="Well pump service work in the field">
+        <figcaption>Oasis Well Pump · the working company behind the trades wing</figcaption>
+      </figure>
+      <div>
+        <h2>Founded on a working service company.</h2>
+        <div class="prose">
+          <p>The trades wing is built on Oasis Well Pump — a live well, pump and water
+            systems operation. Instructors are journey-level tradespeople with field
+            experience, not career academics; the curriculum is written against jobs the
+            company actually gets called out to.</p>
+          <p>That matters for one specific reason: when you finish, the people who trained
+            you are the people who can hire you, back you, or fund your division.</p>
+        </div>
+        <a class="textlink" href="aviation.html">See the other side of campus →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="endcta">
+  <div class="wrap">
+    <div class="endcta__inner">
+      <p>Eight trades is not a menu. It is a stack.</p>
+      <a class="btn" href="admissions.html">Apply to Oasis Tech</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="sfoot">
+  <div class="wrap">
+    <div class="sfoot__mast">
+      <p class="sfoot__wordmark"><span class="g">Oasis</span> Technical <span class="w">Institute</span></p>
+      <p class="sfoot__tagline">Two trades. One institute. Ownership at the end.</p>
+    </div>
+    <ul class="sfoot__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="program.html">Program</a></li>
+      <li><a href="aviation.html">Aviation wing</a></li>
+      <li><a href="trades.html">Trades wing</a></li>
+      <li><a href="ownership.html">Ownership</a></li>
+      <li><a href="divisions.html">Divisions</a></li>
+      <li><a href="admissions.html">Admissions</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <p class="sfoot__legal">
+      <span>© Oasis Technical Institute</span>
+      <span>Employee-owned · ESOP</span>
+      <span>Apprenticeship and licensure requirements vary by state.</span>
+    </p>
+  </div>
+</footer>
+
+<script src="js/site-nav.js"></script>
+</body>
+</html>

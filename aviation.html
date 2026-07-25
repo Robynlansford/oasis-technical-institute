@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aviation Wing — Oasis Technical Institute</title>
+<meta name="description" content="Fixed-wing and rotor to commercial certification, plus the Airframe & Powerplant certificate. Eleven aviation credentials, 300+ fixed-wing hours, and a working flight line built on Alpine Aviation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="assets/oti-mark.svg">
+<meta property="og:title" content="Aviation Wing — Oasis Technical Institute">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/still_2.webp">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="css/site.css">
+<style>
+/* Hallmark · macrostructure: Split Studio · tone: cinematic-aspirational-trade
+ * H2 split-diptych knobs: ratio=7/5, right=photo, divider=negative space
+ * F3 spec-sheet knobs: columns=3 (cert/year/week), rules=every row, numbers=tabular
+ * theme: custom dual-accent (see tokens.css stamp) · nav: N1b · footer: Ft1
+ * pre-emit critique: P5 H5 E5 S5 R5 V4
+ */
+
+/* ---- the alternating diptych: this page's whole rhythm ---- */
+.dip {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: var(--space-2xl);
+  align-items: center;
+}
+.dip--flip { grid-template-columns: 5fr 7fr; }
+.dip--flip .dip__text { order: 2; }
+.dip--flip .dip__media { order: 1; }
+@media (max-width: 900px) {
+  .dip, .dip--flip { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .dip--flip .dip__text { order: 1; }
+  .dip--flip .dip__media { order: 2; }
+}
+
+.dip__text h2, .dip__text h3 { max-width: 24ch; }
+.dip__text p { color: var(--color-ink-soft); max-width: 52ch; }
+
+.dip__media { margin: 0; }
+.dip__media img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-line);
+}
+.dip__media--wide img { aspect-ratio: 4 / 3; }
+.dip__media figcaption {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  color: var(--color-ink-faint);
+  margin-top: var(--space-sm);
+}
+
+/* ---- hour counters ---- */
+.hours { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-lg); }
+@media (max-width: 900px) { .hours { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 460px) { .hours { grid-template-columns: minmax(0, 1fr); } }
+.hour { border-top: 2px solid var(--color-gold); padding-top: var(--space-md); }
+.hour b {
+  display: block;
+  font-family: var(--font-display); font-weight: 700; font-style: normal;
+  font-size: var(--text-2xl); line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-2xs);
+}
+.hour span {
+  font-family: var(--font-mono); font-size: var(--text-xs);
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-faint);
+}
+
+/* ---- fleet list ---- */
+.fleet { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.fleet li {
+  display: grid; grid-template-columns: 3rem minmax(0, 1fr);
+  gap: var(--space-md);
+  padding: var(--space-md) 0;
+  border-bottom: var(--rule-hairline);
+  align-items: baseline;
+}
+.fleet li:first-child { border-top: var(--rule-hairline); }
+.fleet .qty {
+  font-family: var(--font-mono); font-size: var(--text-lg);
+  color: var(--color-gold); font-variant-numeric: tabular-nums;
+}
+.fleet b { display: block; font-family: var(--font-display); font-weight: 600; }
+.fleet span.p { color: var(--color-ink-soft); font-size: var(--text-sm); }
+
+/* ---- facility chips ---- */
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-sm); list-style: none; margin: 0; padding: 0; }
+.chips li {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  padding: var(--space-xs) var(--space-md);
+  font-size: var(--text-sm);
+  color: var(--color-ink-soft);
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="snav" aria-label="Primary">
+  <div class="snav__bar">
+    <a class="snav__brand" href="index.html"><img src="assets/oti-mark.svg" alt=""><span><span class="g">Oasis</span>&nbsp;Tech</span></a>
+    <ul class="snav__links" id="snav-links">
+      <li><a href="program.html">Program</a></li>
+      <li><a href="aviation.html" aria-current="page">Aviation</a></li>
+      <li><a href="trades.html">Trades</a></li>
+      <li><a href="ownership.html">Ownership</a></li>
+      <li><a href="divisions.html">Divisions</a></li>
+      <li><a href="about.html">About</a></li>
+      <li class="snav__mobile-cta"><a href="admissions.html">Apply</a></li>
+    </ul>
+    <div class="snav__end">
+      <a class="btn snav__cta" href="admissions.html">Apply</a>
+      <button class="snav__toggle" type="button" aria-expanded="false" aria-controls="snav-links" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main" class="wing-gold">
+
+<header class="phead">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Home</a> <span>/</span> <span>Aviation wing</span></p>
+    <div class="dip">
+      <div class="dip__text">
+        <h1>Both sets of wings, to commercial.</h1>
+        <p class="lede">Fixed-wing and rotor, flown to commercial certification on a working
+          flight line — then the Airframe &amp; Powerplant certificate that lets you sign off
+          on the aircraft you fly.</p>
+        <a class="btn" href="admissions.html">Apply to the aviation wing</a>
+      </div>
+      <figure class="dip__media">
+        <img src="images/IMG_9872-scaled.jpg" alt="Instructor standing beside a Robinson helicopter on the ramp at sunrise">
+        <figcaption>Alpine Aviation · rotor training on the ramp</figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<section class="block">
+  <div class="wrap">
+    <div class="dip dip--flip">
+      <figure class="dip__media dip__media--wide">
+        <img loading="lazy" src="images/IMG_1371-scaled.jpg" alt="Helicopter parked on the flight line">
+        <figcaption>Rotor-wing training begins in Year 3, week 85</figcaption>
+      </figure>
+      <div class="dip__text">
+        <h2>Fixed-wing first. Rotor second. Both to the same standard.</h2>
+        <p class="prose">You start in an airplane because the fundamentals transfer: airspace,
+          weather, radio work, decision-making under load. Private in Year 1, commercial and
+          instrument in Year 2. Only then does the program hand you a collective.</p>
+        <p class="prose">Helicopter training opens in Year 3 and runs to a commercial rotor
+          certificate with an instrument rating by Year 4. Students who want to teach add the
+          fixed-wing Flight Instructor certificate and Fundamentals of Instructing in Year 3 —
+          the fastest route to logging paid hours before you have even graduated.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Eleven aviation certifications</h2>
+    <p class="lede">Every credential below is scheduled, not aspirational — each one has a
+      target week inside the two-hundred-week program.</p>
+    <div class="spec__scroll">
+      <table class="spec">
+        <caption>Aviation certification timeline</caption>
+        <thead>
+          <tr><th scope="col">Certification</th><th scope="col">Year</th><th scope="col">Target week</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Private Pilot License — Airplane</th><td>Year 1</td><td>W36</td></tr>
+          <tr><th scope="row">Commercial Pilot License — Airplane</th><td>Year 2</td><td>W62</td></tr>
+          <tr><th scope="row">Multi-Engine Rating — Airplane</th><td>Year 2</td><td>W64</td></tr>
+          <tr><th scope="row">Instrument Rating — Airplane</th><td>Year 2</td><td>W71</td></tr>
+          <tr><th scope="row">Private Pilot License — Helicopter</th><td>Year 3</td><td>W108</td></tr>
+          <tr><th scope="row">A&amp;P Mechanic Certificate</th><td>Year 3</td><td>W112</td></tr>
+          <tr><th scope="row">Commercial Pilot License — Helicopter</th><td>Year 3</td><td>W116</td></tr>
+          <tr><th scope="row">Fundamentals of Instructing</th><td>Year 3</td><td>W117</td></tr>
+          <tr><th scope="row">Flight Instructor — Airplane</th><td>Year 3</td><td>W119</td></tr>
+          <tr><th scope="row">Instrument Rating — Helicopter</th><td>Year 4</td><td>W124</td></tr>
+          <tr><th scope="row">Part 107 Remote Pilot</th><td>Year 4</td><td>W129</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top: var(--space-lg)">
+      Pilot training is delivered under FAA Part 141 and maintenance training under Part 147.
+      Both certifications are in application; target weeks assume approval on the published
+      compliance schedule.
+    </p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Hours in the logbook by graduation</h2>
+    <p class="lede">Certificates are the paperwork. Hours are what an employer actually reads.</p>
+    <div class="hours">
+      <div class="hour"><b>300+</b><span>Fixed-wing</span></div>
+      <div class="hour"><b>150–200</b><span>Helicopter</span></div>
+      <div class="hour"><b>60+</b><span>Solo</span></div>
+      <div class="hour"><b>50+</b><span>Instrument</span></div>
+      <div class="hour"><b>15+</b><span>Multi-engine</span></div>
+    </div>
+    <p class="note" style="margin-top: var(--space-xl)">
+      Planned minimums per student across the five-year program. Individual totals vary with
+      weather, medical timing and elective choices.
+    </p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="dip">
+      <div class="dip__text">
+        <h2>The A&amp;P is the multiplier.</h2>
+        <p class="prose">A pilot who holds an Airframe &amp; Powerplant certificate is a
+          different economic animal. You can inspect, repair and return to service the
+          aircraft you fly — which is the difference between renting a career and owning one.</p>
+        <p class="prose">The Part 147 sequence runs General, Airframe, then Powerplant, with
+          practical and oral exams in Year 3. It is taught in a working maintenance hangar
+          with inspection pits and an engine run-up area, not a classroom mock-up.</p>
+        <a class="textlink" href="divisions.html">Where the A&amp;P leads → aviation service divisions</a>
+      </div>
+      <figure class="dip__media">
+        <img loading="lazy" src="images/IMG_8137_VSCO-scaled.jpg" alt="Student beside a Robinson helicopter at dusk">
+        <figcaption>Students fly the fleet they learn to maintain</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>The fleet you train on</h2>
+    <p class="lede">Planned campus fleet for Years 3–4 — enough airframes that scheduling is
+      not the thing that slows your certification down.</p>
+    <ul class="fleet">
+      <li><span class="qty">6</span><div><b>Single-engine piston</b><span class="p">Cessna 172 / Piper Arrow class — primary training and cross-country</span></div></li>
+      <li><span class="qty">4</span><div><b>Light helicopter</b><span class="p">Robinson R44 class — rotorcraft training and ratings</span></div></li>
+      <li><span class="qty">3</span><div><b>FAA-approved simulators</b><span class="p">Instrument training and emergency procedures</span></div></li>
+      <li><span class="qty">2</span><div><b>Multi-engine piston</b><span class="p">Piper Seneca / Beechcraft Baron class — multi-engine rating</span></div></li>
+      <li><span class="qty">1</span><div><b>Turbine helicopter</b><span class="p">Robinson R66 / Bell 206 class — advanced and instrument rotor</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>What sits on the airfield</h2>
+    <ul class="chips">
+      <li>10,000 sq ft climate-controlled main hangar</li>
+      <li>8,000 sq ft maintenance hangar with inspection pits</li>
+      <li>Engine run-up area</li>
+      <li>Flight operations base with weather briefing and dispatch</li>
+      <li>Avionics lab — radio, GPS, autopilot bench</li>
+      <li>Composite repair shop with cure oven</li>
+      <li>Aircraft wash bay with water reclamation</li>
+      <li>Fuel farm — 100LL and mogas</li>
+    </ul>
+    <p class="note" style="margin-top: var(--space-xl)">
+      Facility programme for the first campus. Buildout runs months 3–8 of the launch
+      timeline; see <a class="textlink" href="about.html">About</a> for where the institute
+      currently stands.
+    </p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="dip dip--flip">
+      <figure class="dip__media dip__media--wide">
+        <img loading="lazy" src="images/Alpine-Aviation-Graduates.jpg" alt="Alpine Aviation graduates on the flight line">
+        <figcaption>Alpine Aviation graduates — the flight school Oasis is built on</figcaption>
+      </figure>
+      <div class="dip__text">
+        <h2>Taught by people who fly for a living.</h2>
+        <p class="prose">The aviation wing is built on Alpine Aviation, a working flight school
+          and commercial operator. Flight instructors hold current CFI or CFII certificates;
+          maintenance instructors hold A&amp;P certificates with Inspection Authorization.</p>
+        <p class="prose">Dual flight instruction runs at 2:1. Solo work is supervised 1:1.
+          There is no version of this program where you learn to fly from the back of a
+          lecture hall.</p>
+        <a class="textlink" href="trades.html">See the other side of campus →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="endcta">
+  <div class="wrap">
+    <div class="endcta__inner">
+      <p>The flight line does not care where you went to high school.</p>
+      <a class="btn" href="admissions.html">Apply to Oasis Tech</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="sfoot">
+  <div class="wrap">
+    <div class="sfoot__mast">
+      <p class="sfoot__wordmark"><span class="g">Oasis</span> Technical <span class="w">Institute</span></p>
+      <p class="sfoot__tagline">Two trades. One institute. Ownership at the end.</p>
+    </div>
+    <ul class="sfoot__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="program.html">Program</a></li>
+      <li><a href="aviation.html">Aviation wing</a></li>
+      <li><a href="trades.html">Trades wing</a></li>
+      <li><a href="ownership.html">Ownership</a></li>
+      <li><a href="divisions.html">Divisions</a></li>
+      <li><a href="admissions.html">Admissions</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <p class="sfoot__legal">
+      <span>© Oasis Technical Institute</span>
+      <span>Employee-owned · ESOP</span>
+      <span>Pilot and maintenance training pending FAA Part 141 / 147 certification.</span>
+    </p>
+  </div>
+</footer>
+
+<script src="js/site-nav.js"></script>
+</body>
+</html>
