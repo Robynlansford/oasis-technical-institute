@@ -100,6 +100,17 @@ img { max-width: 100%; display: block; }
 #world .sw-topcta:hover { transform: translateY(-2px); filter: brightness(1.08); }
 #world .sw-topcta:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 
+/* Same bug, different button: the final scene's "Apply to Oasis Tech" CTA. The engine's
+   default .sw-btn--primary is white text on a var(--sw-ink) background — on this theme
+   ink is a near-white cream, so it rendered as white-on-white and was unreadable. Restyle
+   to match the site's own .btn: accent-colored pill, dark text. The ghost/secondary button
+   ("See the campus gallery") is unaffected — light ink text on a dark page reads fine. */
+#world .sw-btn--primary {
+  background: var(--sw-accent); color: var(--sw-bg);
+}
+#world .sw-btn--primary:hover { filter: brightness(1.08); }
+#world .sw-btn--primary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+
 /* ---------- ground content ---------- */
 .wrap { max-width: 74rem; margin: 0 auto; padding: 0 var(--space-xl); }
 @media (max-width: 620px) { .wrap { padding: 0 var(--space-md); } }
