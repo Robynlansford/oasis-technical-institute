@@ -23,6 +23,12 @@
 
 /* ---- full-bleed opening image, above the program header ---- */
 .fullhero { position: relative; width: 100%; min-height: 100vh; min-height: 100svh; overflow: clip; background: var(--color-paper); }
+/* The hero image is 1600x1066 (1.5:1) — at 100vh on a narrow phone (e.g. 375x812, a 0.46:1
+   box), object-fit:cover has to zoom in so hard it shows barely 30% of the image's width,
+   blowing up whatever sits at dead-center (part of the baked-in wordmark). Capping the
+   height on narrow viewports needs far less zoom to "cover", so much more of the actual
+   composition stays visible. */
+@media (max-width: 760px) { .fullhero { min-height: 56vh; min-height: 56svh; } }
 .fullhero picture, .fullhero img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .fullhero img { object-fit: cover; object-position: center; }
 /* soft dissolve into the page below so the fold reads intentional */
