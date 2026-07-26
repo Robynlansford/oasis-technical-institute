@@ -111,6 +111,18 @@ img { max-width: 100%; display: block; }
 #world .sw-btn--primary:hover { filter: brightness(1.08); }
 #world .sw-btn--primary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 
+/* Third instance of the same bug family: the section-nav pills (The Campus / Flight / A&P /
+   Fab & Drilling / Shop Row / Ownership / Your Division). Two compounding problems, both
+   engine defaults built for a light theme:
+   1. .sw-nav's own background is a translucent WHITE glass (color-mix #fff 55%) — badly
+      washed-out against this dark theme. Swapped for the site's own dark scrim.
+   2. The active tab used white text on the accent fill. Measured contrast against all three
+      accents actually in use here: gold 2.32:1, water 2.61:1, ice 1.57:1 — every single one
+      failed WCAG AA (4.5:1), ice was just the most extreme. Dark text instead measures
+      7.65 / 6.8 / 11.28 — comfortable on all three. */
+#world .sw-nav { background: var(--color-scrim); border-color: color-mix(in oklch, var(--sw-accent) 30%, transparent); }
+#world .sw-nav__item.is-active { color: var(--sw-bg); }
+
 /* ---------- ground content ---------- */
 .wrap { max-width: 74rem; margin: 0 auto; padding: 0 var(--space-xl); }
 @media (max-width: 620px) { .wrap { padding: 0 var(--space-md); } }
