@@ -1,0 +1,18 @@
+# Files excluded from the Cloudflare Workers static-assets upload.
+#
+# Cloudflare Pages excluded .git / node_modules / .DS_Store automatically.
+# Workers does NOT — so without this file, wrangler tries to upload .git itself
+# and the deploy fails on the 25 MiB per-asset limit (our .git pack is ~94 MiB).
+# https://developers.cloudflare.com/workers/static-assets/binding/#ignoring-assets
+**/.git
+**/node_modules
+**/.DS_Store
+
+# Internal planning material. Nothing on the site links to these, but anything
+# uploaded here is publicly fetchable by URL — including the ESOP financial
+# model, regulatory framework and go-to-market plan. Kept out of the deploy.
+# Remove these lines if you ever want them served publicly.
+docs
+design.md
+.claude
+.hallmark
