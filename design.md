@@ -93,6 +93,18 @@ The N1b bar frosts on scroll past 8px and collapses to a real disclosure button 
 its `assets/vid/*.mp4` legs, or `js/scrub-engine.js`. The film is the site's signature
 and is considered frozen.
 
+*Film revision, 2026-07-27.* The desktop legs were re-shot from tabletop tilt-shift
+miniature to **full-scale cinematic realism** — same 7 beats, same section copy, same
+`mountScrollWorld` config, same engine. Only `assets/vid/leg_1..7.mp4` and
+`assets/still_1..7.webp` changed. The gold → water palette pivot now lands visually at
+leg 4 (aviation ramp → drilling yard), matching the wing accents. Pipeline:
+`kling3_0_turbo` draft → `kling3_0` master (10s/leg) → Bytedance 4K upscale → downsample
+to 1080p at `crf 24 / veryslow` (measured against this footage, not assumed — see the
+header comment in `work/finalize.sh`). All 6 internal seams verified frame-locked both
+before and after upscaling. **The mobile `leg_*.m.mp4` legs are still the old miniature
+style** and remain to be re-shot; until then the site mixes styles across breakpoints.
+Previous assets are preserved in `work/old_miniature_assets/`.
+
 ---
 
 ## 4. Page macrostructures
