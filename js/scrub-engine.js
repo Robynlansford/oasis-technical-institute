@@ -185,6 +185,12 @@ function mountScrollWorld(container, config) {
   const sceneFrame = () => `translateX(${stageX - 2}vw) scale(1)`;
 
   function layout() {
+    // A prerendered or still-hidden tab reports a 0x0 viewport. Laying out against that
+    // sets the track height to 0px, which collapses the whole film and makes the host
+    // page's end-of-film handoff believe the flight is already over — a dead page that
+    // never recovers. Skip; the load / resize / visibilitychange listeners re-run this
+    // the moment the viewport is real.
+    if (!window.innerHeight || !window.innerWidth) return;
     vh = window.innerHeight;
     laidOutW = window.innerWidth;
     stageX = window.innerWidth > 860 ? 4 : 0;
@@ -238,21 +244,37 @@ function mountScrollWorld(container, config) {
     return s._readyPromise;
   }
 
-  // Full preload: pull every scene into memory before the page lets anyone scroll, so a
-  // fast scroll can never catch a scene mid-download. The page owns the loading screen and
-  // the scroll lock; the engine just reports progress and readiness through the callbacks.
+  // Staged preload. Gating scroll on the WHOLE film means the visitor waits for every
+  // byte of every leg before the page moves at all — on this site that was ~38 MB and a
+  // 12s wait on good broadband, far longer on a phone, sometimes long enough to hit the
+  // preloadTimeout below (which released the loader over clips that were still empty —
+  // the film then showed stills and never scrubbed, looking simply broken).
+  //
+  // Instead, block only on the first `preloadGate` legs, then release scroll and stream
+  // the remainder in the background at full bandwidth. Nothing is dropped: the proximity
+  // loader in read() already pulls any leg the visitor approaches, and until a leg's clip
+  // has decoded its scene renders the crisp still — the designed fallback. Progress is
+  // reported against the gate so the bar hitting 100% is the moment scroll unlocks.
+  // Omit preloadGate to keep the old block-on-everything behaviour.
   function preloadAll() {
     const total = SEGMENTS.length;
     const onProg = config.onPreloadProgress, onReady = config.onReady;
     // Reduced motion loads no clips — there is nothing to wait for, so report done at once.
     if (reduce) { if (onProg) onProg(total, total); if (onReady) onReady(); return; }
-    let done = 0, finished = false;
-    const tick = () => { done++; if (onProg) onProg(done, total); };
-    const finish = () => { if (finished) return; finished = true; if (onReady) onReady(); };
+    const gate = Math.max(1, Math.min(config.preloadGate || total, total));
+    const gateSegs = SEGMENTS.slice(0, gate), restSegs = SEGMENTS.slice(gate);
+    let ready = 0, finished = false;
+    const finish = () => {
+      if (finished) return; finished = true;
+      clearTimeout(safety);
+      // Only now — never while the gate legs are still competing for bandwidth.
+      restSegs.forEach(s => loadClip(s));
+      if (onReady) onReady();
+    };
     // Safety net: never trap the visitor behind the loader if a clip stalls.
     const safety = setTimeout(finish, config.preloadTimeout || 75000);
-    const proms = SEGMENTS.map(s => loadClip(s).then(tick, tick));
-    Promise.all(proms).then(() => { clearTimeout(safety); finish(); });
+    const tick = () => { ready++; if (onProg) onProg(Math.min(ready, gate), gate); if (ready >= gate) finish(); };
+    gateSegs.forEach(s => loadClip(s).then(tick, tick));
   }
 
   function read() {
@@ -365,6 +387,8 @@ function mountScrollWorld(container, config) {
   window.addEventListener('resize', onResize);
   window.addEventListener('orientationchange', layout);
   window.addEventListener('load', layout);
+  // Recover the layout skipped above once a prerendered/background tab is actually shown.
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) layout(); });
   layout();
   requestAnimationFrame(raf);
 

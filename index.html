@@ -554,8 +554,9 @@ main { margin-top: -100vh; position: relative; z-index: 5; }
   <div class="wrap">
     <p class="eyebrow">Apply</p>
     <h2>Open to everyone. Seriously.</h2>
-    <p class="lede">No age limits, no background requirements, no experience needed.
-       If you're willing to learn with your hands, there's a place on this campus for you.
+    <p class="lede">No upper age limit, no degree, no experience needed &mdash; just a clean
+       background check and the willingness to learn with your hands.
+       If that's you, there's a place on this campus for you.
        <a class="textlink" href="admissions.html" style="margin-left:var(--space-xs)">Full admissions detail</a></p>
     <div class="card">
       <form class="form" onsubmit="event.preventDefault(); this.querySelector('.note').textContent='Thanks — we\'ll be in touch. (Demo form: connect to your email/CRM before launch.)';">
@@ -663,7 +664,7 @@ main { margin-top: -100vh; position: relative; z-index: 5; }
 })();
 </script>
 
-<script src="js/scrub-engine.js?v=3-release"></script>
+<script src="js/scrub-engine.js?v=4-staged-preload"></script>
 <script>
 mountScrollWorld(document.getElementById('world'), {
   brand: { name: 'Oasis Technical Institute', href: '#world' },
@@ -674,10 +675,14 @@ mountScrollWorld(document.getElementById('world'), {
   cta: { label: 'Apply', href: '#apply' },
   diveScroll: 1.4,
   crossfade: 0.08,
-  // Pull every scene fully into memory before scroll is allowed — the loader overlay
-  // (see #oti-loader) holds the visitor until onReady fires, so no fast scroll can ever
-  // catch a half-loaded scene mid-scrub.
+  // Hold the visitor (see #oti-loader) only until the opening legs are in memory, then
+  // release scroll and let the remaining five stream in behind them. Waiting on all seven
+  // meant ~38 MB before the page would move at all, which read as a broken preloader and,
+  // when it overran the timeout, released the film over clips that were still empty.
+  // Two legs is ~11 MB — enough runway that the background stream stays ahead of a normal
+  // scroll, and any leg outrun by a fast flick still shows its crisp still.
   preload: true,
+  preloadGate: 2,
   onPreloadProgress: (done, total) => window.otiLoader && window.otiLoader.progress(done, total),
   onReady: () => window.otiLoader && window.otiLoader.ready(),
   sections: [
@@ -748,6 +753,11 @@ mountScrollWorld(document.getElementById('world'), {
   function filmEnd() { return world.offsetHeight - window.innerHeight; }
   let landed = false, ticking = false;
   function apply() {
+    // Before the engine has laid out (or in a prerendered tab reporting a 0x0 viewport)
+    // the film has no height yet. Running the maths against that makes overscroll saturate
+    // instantly, which slides the film off-screen and latches .is-landed on first paint —
+    // the flight would be over before it started. Wait for a real layout instead.
+    if (!world.offsetHeight || !window.innerHeight) return;
     const y = window.scrollY || window.pageYOffset;
     const release = window.innerHeight;
     const overscroll = Math.min(Math.max(y - filmEnd(), 0), release);
@@ -764,6 +774,10 @@ mountScrollWorld(document.getElementById('world'), {
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(apply); } }
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', apply);
+  // Pair with the guard above: re-run once the film actually has a height (engine layout
+  // lands on load, and on a prerendered tab only when it first becomes visible).
+  addEventListener('load', apply);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) apply(); });
   apply();
 })();
 </script>

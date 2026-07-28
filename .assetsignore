@@ -16,3 +16,8 @@ docs
 design.md
 .claude
 .hallmark
+
+# Pre-regrade source renders of the seven scroll-film legs. Superseded by the encodes in
+# assets/vid/ that the site actually loads; nothing references these. Kept in the repo as
+# masters, but shipping them added ~28 MB of never-requested payload to every deploy.
+assets/vid/orig_716
